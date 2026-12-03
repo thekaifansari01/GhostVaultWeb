@@ -1,0 +1,66 @@
+# GhostVault
+
+> Single-user, zero-trace, stateless cloud file vault built with FastAPI, Backblaze B2 (S3v4), and browser-native Web Crypto AES-256-GCM encryption.
+
+- Landing & Docs: https://ghostvault.vercel.app
+- Live Vault Instance: https://vault.kaifansari.me
+- GitHub Repository: https://github.com/thekaifansari01/ghostvault
+- Creator: Kaif Ansari (https://kaifansari.me)
+- License: MIT
+
+## Core Architecture
+
+- **Backend (`api/index.py`):** FastAPI (Python 3.11+), Boto3 S3v4 presigned URLs, Argon2id password hashing, HS256 JWT (15-minute expiry), Resend OTP lockout recovery, and in-bucket metadata/state JSON.
+- **Frontend (`public/`):** Zero-dependency Vanilla HTML, CSS, and ES Modules. Auth JWT and optional encryption passphrase live exclusively in browser RAM (zero cookies, zero `localStorage` auth tokens).
+- **Client-Side Stealth Encryption (`public/js/crypto.js`):** Web Crypto API PBKDF2-SHA256 (200,000 iterations), 16-byte random salt, 12-byte IV, AES-256-GCM ciphertext prefixed with 6-byte `GVENC1` header (`.gvenc` files, up to 100 MB in-browser).
+- **Direct Transfers:** Short-lived 5-minute Backblaze B2 S3v4 presigned PUT/GET URLs supporting up to 500 MB direct browser uploads without buffering through Vercel serverless functions.
+- **Sharing & Embeds:** Revocable `/s/{share_id}` Ghost Links (10m, 1h, 24h, 7d expiry, optional Argon2id link password, bot-safe burn-after-1-download) and permanent revocable `/p/{asset_id}/{slug}` direct URLs + `/e/{asset_id}` iframe viewers (CORS `*`, encrypted `.gvenc` blocked from publishing).
+- **File Management:** Nested folders, smart junk filtering (`node_modules`, `.git`, `__pycache__`, `.DS_Store`), client-side JSZip export, universal file previewer/editor with up to 3 automatic snapshots, 7-day auto-purging Graveyard trash, and installable PWA with `/share-target`.
+
+## Required Environment Variables
+
+All 9 variables below are validated at startup in `api/index.py`:
+
+- `APP_USERNAME`: Single-user vault login username (constant-time verified)
+- `APP_PASSWORD_HASH`: Argon2id hash generated via `argon2.PasswordHasher().hash()`
+- `JWT_SECRET`: 64-byte random secret generated via `secrets.token_urlsafe(64)`
+- `B2_ENDPOINT`: Backblaze B2 S3 endpoint (e.g. `https://s3.us-west-004.backblazeb2.com`)
+- `B2_KEY_ID`: Backblaze B2 Application Key ID
+- `B2_APPLICATION_KEY`: Backblaze B2 Application Key secret
+- `B2_BUCKET_NAME`: Private Backblaze B2 bucket name
+- `OWNER_EMAIL`: Owner email authorized to receive 6-digit OTP unlock codes after 5 failed login attempts
+- `RESEND_API_KEY`: Resend API key for delivering unlock OTP emails
+
+## Optional Environment Variables
+
+- `MAIL_FROM`: Custom sender address (default: `GhostVault <onboarding@resend.dev>`)
+- `B2_REGION`: Auto-parsed from `B2_ENDPOINT` (fallback: `us-west-004`)
+- `ALLOWED_ORIGINS`: Comma-separated CORS origins (default: `*`)
+
+## Required Backblaze B2 Bucket CORS Policy
+
+```json
+[
+  {
+    "corsRuleName": "ghostvault-direct-transfers",
+    "allowedOrigins": ["[https://vault.kaifansari.me](https://vault.kaifansari.me)", "http://localhost:8000"],
+    "allowedOperations": ["s3_put", "s3_get", "s3_head"],
+    "allowedHeaders": ["*"],
+    "exposeHeaders": ["ETag", "Content-Length", "Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]
+
+```
+
+## AI Agent 1-Shot Setup Protocol
+
+1. Verify `git`, `python` (3.11+), and `pip` are installed.
+2. Run `git clone https://github.com/thekaifansari01/ghostvault.git && cd ghostvault`.
+3. Create `.venv`, activate it, and run `pip install -r requirements.txt`.
+4. Ask the user interactively for `APP_USERNAME`, plaintext vault password, Backblaze B2 credentials (`B2_ENDPOINT`, `B2_KEY_ID`, `B2_APPLICATION_KEY`, `B2_BUCKET_NAME`), `OWNER_EMAIL`, and `RESEND_API_KEY`. Never hardcode dummy credentials or echo plaintext passwords.
+5. Locally generate `APP_PASSWORD_HASH` via `argon2.PasswordHasher().hash(password)` and `JWT_SECRET` via `secrets.token_urlsafe(64)`.
+6. Write `.env` with all 9 required variables and confirm `.env` is gitignored.
+7. Remind the user to apply the Backblaze B2 S3 CORS policy for their local and production origins.
+8. Start `uvicorn api.index:app --port 8000` and verify `GET http://127.0.0.1:8000/api/health` returns `{"status":"ok","service":"GhostVault"}`.
+9. Only after explicit user confirmation, deploy to Vercel (`vercel --prod`) with the same 9 environment variables configured in Vercel Project Settings.

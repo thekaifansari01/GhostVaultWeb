@@ -1,0 +1,4519 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050509">
+<title>GhostVault — Open-Source Zero-Trace Cloud Vault with Client-Side AES-256</title>
+<meta name="description" content="GhostVault is a single-user, stateless cloud file vault built with FastAPI, Backblaze B2 S3v4 presigned transfers, and browser-native Web Crypto AES-256-GCM encryption. RAM-only JWT sessions, 500 MB direct uploads, burn-after-read Ghost Links, and permanent public embeds by Kaif Ansari.">
+<meta name="keywords" content="GhostVault, self-hosted cloud storage, client-side AES-256 encryption, Backblaze B2 file vault, FastAPI cloud vault, zero-trace file storage, stateless JWT vault, Web Crypto API encryption, burn after read file sharing, Kaif Ansari, open source vault">
+<meta name="author" content="Kaif Ansari">
+<meta name="creator" content="Kaif Ansari">
+<meta name="publisher" content="Kaif Ansari">
+<meta name="application-name" content="GhostVault">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://ghostvault.vercel.app/">
+<link rel="alternate" type="text/plain" title="GhostVault AI Agent Setup Blueprint" href="https://ghostvault.vercel.app/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GhostVault">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GhostVault — Your Files. Your Rules. Zero Traces.">
+<meta property="og:description" content="Single-user stateless cloud vault with browser-native AES-256-GCM encryption, RAM-only JWT sessions, 500 MB Backblaze B2 presigned uploads, Ghost Links, and Public Embeds.">
+<meta property="og:url" content="https://ghostvault.vercel.app/">
+<meta property="og:image" content="https://ghostvault.vercel.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GhostVault — Zero-trace stateless cloud vault with client-side AES-256-GCM encryption">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@thekaifansari01">
+<meta name="twitter:title" content="GhostVault — Private Stateless Cloud Vault (AES-256 + FastAPI)">
+<meta name="twitter:description" content="Self-hosted zero-trace cloud vault powered by FastAPI, Backblaze B2, and Web Crypto AES-256-GCM. Includes 1-shot AI Agent setup.">
+<meta name="twitter:image" content="https://ghostvault.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='50%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 31C10 14 20 6 32 6s22 8 22 25v21q-5.5 6-11 0t-11 0-11 0-11 0Z' fill='%23121220' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3Cellipse cx='24' cy='28' rx='3.2' ry='4.2' fill='%23f5f5fa'/%3E%3Cellipse cx='40' cy='28' rx='3.2' ry='4.2' fill='%23f5f5fa'/%3E%3Cpath d='M27 38q5 4 10 0' fill='none' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ghostvault.vercel.app/#website",
+      "url": "https://ghostvault.vercel.app/",
+      "name": "GhostVault",
+      "description": "Private, stateless, zero-trace cloud file vault with client-side AES-256-GCM encryption.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://kaifansari.me/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kaifansari.me/#person",
+      "name": "Kaif Ansari",
+      "url": "https://kaifansari.me",
+      "sameAs": [
+        "https://github.com/thekaifansari01",
+        "https://kaifansari.me",
+        "https://vault.kaifansari.me",
+        "https://ghostvault.vercel.app"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ghostvault.vercel.app/#software",
+      "name": "GhostVault",
+      "alternateName": "GhostVault Cloud Vault",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Encrypted Cloud Storage",
+      "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+      "softwareVersion": "2.0",
+      "url": "https://vault.kaifansari.me",
+      "mainEntityOfPage": "https://ghostvault.vercel.app/",
+      "image": "https://ghostvault.vercel.app/og-image.png",
+      "downloadUrl": "https://github.com/thekaifansari01/ghostvault",
+      "codeRepository": "https://github.com/thekaifansari01/ghostvault",
+      "license": "https://opensource.org/licenses/MIT",
+      "softwareRequirements": "Python 3.11+, Backblaze B2 Private Bucket, Resend API Key, Vercel or Uvicorn",
+      "featureList": [
+        "Client-side Web Crypto AES-256-GCM encryption with PBKDF2-SHA256 (200,000 iterations)",
+        "RAM-only HS256 JWT sessions with zero cookies or localStorage tokens",
+        "Direct 500 MB Backblaze B2 S3v4 presigned uploads and downloads",
+        "Argon2id password hashing with 5-attempt lockout and 6-digit Resend email OTP recovery",
+        "Bot-safe burn-after-read revocable Ghost Links with optional Argon2id link passwords",
+        "Permanent revocable /p/ direct URLs and /e/ iframe embed viewers",
+        "Universal previewer and inline editor with 3 automatic version snapshots",
+        "Nested folder drag-and-drop, smart junk filter, browser ZIP export, and 7-day Graveyard",
+        "Installable PWA with native OS Share Target"
+      ],
+      "author": {
+        "@id": "https://kaifansari.me/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://ghostvault.vercel.app/#howto",
+      "name": "How to Self-Host GhostVault on Local Machine or Vercel",
+      "description": "Deploy your own single-user zero-trace GhostVault instance with FastAPI, Backblaze B2, and Resend OTP in under 5 minutes.",
+      "totalTime": "PT5M",
+      "tool": [
+        { "@type": "HowToTool", "name": "Python 3.11+" },
+        { "@type": "HowToTool", "name": "Backblaze B2 Private Bucket" },
+        { "@type": "HowToTool", "name": "Resend API Key" },
+        { "@type": "HowToTool", "name": "Vercel or Uvicorn" }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Clone repository and install dependencies",
+          "text": "Clone https://github.com/thekaifansari01/ghostvault.git, create a Python virtual environment (.venv), and install requirements.txt."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Generate Argon2id hash and JWT secret",
+          "text": "Run Python with argon2.PasswordHasher and secrets.token_urlsafe(64) to generate APP_PASSWORD_HASH and JWT_SECRET locally."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Configure Backblaze B2 bucket and S3 CORS",
+          "text": "Create a private Backblaze B2 bucket, generate a scoped Application Key, and attach CORS rules allowing s3_put, s3_get, and s3_head."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Set environment variables and launch",
+          "text": "Add all 9 required environment variables to .env or Vercel Project Settings, start uvicorn api.index:app or run vercel --prod, and verify GET /api/health."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ghostvault.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does GhostVault client-side AES-256-GCM encryption work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When Stealth Lock is enabled, GhostVault derives a 256-bit AES-GCM key inside your browser using the Web Crypto API with PBKDF2-SHA256 at 200,000 iterations, a random 16-byte salt, and a 12-byte IV. The encrypted payload is prefixed with a 6-byte GVENC1 header and uploaded directly to Backblaze B2 as a .gvenc blob. Your passphrase never leaves browser RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are JWT tokens stored only in browser memory instead of cookies or localStorage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GhostVault is engineered for zero persistent client traces. Keeping the 15-minute HS256 JWT exclusively in JavaScript memory eliminates persistent auth cookies and localStorage tokens; refreshing the tab, closing the browser, or pressing Ctrl+Shift+L instantly wipes all session credentials."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does GhostVault handle 500 MB file uploads on Vercel serverless functions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FastAPI never proxies file bodies. Instead, the backend issues short-lived 5-minute Backblaze B2 S3v4 presigned PUT and GET URLs so your browser streams files up to 500 MB directly to and from your private B2 bucket."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after 5 failed login attempts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After 5 failed login attempts, GhostVault locks authentication in bucket state and returns HTTP 423 Locked. Only the configured OWNER_EMAIL can request a 6-digit HMAC-SHA256 verification code sent via Resend to reset the attempt limit without resetting your password."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Ghost Links and Public Embeds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ghost Links (/s/) are temporary, revocable download links with 10m to 7d expiry, optional Argon2id link passwords, and bot-safe burn-after-1-download protection. Public Embeds (/p/ direct URLs and /e/ viewer pages) are permanent, revocable links with CORS headers for embedding unencrypted images, videos, PDFs, Office files, or code on websites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI coding agents set up and deploy GhostVault automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Copy the one-shot prompt from the AI Agent Setup Hub into Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, or Cline. The agent clones the repository, creates a virtual environment, generates real Argon2id and JWT secrets locally, collects your private B2 and Resend credentials, verifies /api/health, and guides production Vercel deployment."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ghostvault.vercel.app/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kaif Ansari",
+          "item": "https://kaifansari.me"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GhostVault",
+          "item": "https://ghostvault.vercel.app/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #050509;
+  --bg-soft: #090910;
+  --surface: rgba(15, 15, 26, 0.72);
+  --surface-strong: rgba(20, 20, 34, 0.9);
+  --surface-solid: #10101c;
+  --surface-2: #171726;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text: #f6f6fb;
+  --text-dim: #a2a2ba;
+  --text-muted: #70708c;
+  --violet: #a855f7;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+  --success: #22d3aa;
+  --warning: #fbbf24;
+  --danger: #ff4d6d;
+  --grad: linear-gradient(135deg, #a855f7 0%, #ec4899 48%, #22d3ee 100%);
+  --grad-soft: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.14));
+  --grad-shine: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  --glow: rgba(168, 85, 247, 0.28);
+  --glow-soft: rgba(168, 85, 247, 0.14);
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-theme="matcha"] {
+  --bg: #060906;
+  --bg-soft: #0b100b;
+  --surface: rgba(13, 20, 14, 0.74);
+  --surface-strong: rgba(17, 25, 18, 0.92);
+  --surface-solid: #0f1610;
+  --surface-2: #151f16;
+  --violet: #a3e635;
+  --pink: #4ade80;
+  --cyan: #22c55e;
+  --grad: linear-gradient(135deg, #a3e635 0%, #4ade80 48%, #22c55e 100%);
+  --grad-soft: linear-gradient(135deg, rgba(163, 230, 53, 0.16), rgba(34, 197, 94, 0.14));
+  --glow: rgba(163, 230, 53, 0.28);
+  --glow-soft: rgba(163, 230, 53, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  line-height: 1.56;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.34);
+  color: #fff;
+}
+
+[data-theme="matcha"] ::selection {
+  background: rgba(163, 230, 53, 0.34);
+  color: #060906;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--violet);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  background: var(--grad);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.92;
+  will-change: transform;
+}
+
+@keyframes themeRippleExpand {
+  from { clip-path: circle(0px at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+  to   { clip-path: circle(var(--ripple-r, 150vmax) at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+}
+
+html.theme-ripple body {
+  transition: none;
+}
+
+html.theme-ripple::view-transition-old(root),
+html.theme-ripple::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-ripple::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-ripple::view-transition-new(root) {
+  z-index: 9999;
+  animation: themeRippleExpand 0.6s var(--ease-out) both;
+}
+
+@keyframes auroraDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-2.5%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(2.5%, -1.5%, 0) scale(1); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.84); }
+}
+
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes eyeBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(0.1); }
+}
+
+@keyframes shadeGlint {
+  0%   { transform: translateX(-14px) rotate(24deg); opacity: 0.2; }
+  50%  { opacity: 0.92; }
+  100% { transform: translateX(34px) rotate(24deg); opacity: 0.2; }
+}
+
+@keyframes frostedReveal {
+  0%   { opacity: 0.35; filter: blur(11px); transform: scale(0.988); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+@keyframes checkDraw {
+  from { stroke-dashoffset: 28; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes flowPulse {
+  0%   { stroke-dashoffset: 64; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes signalWave {
+  0%   { opacity: 0.25; transform: scale(0.92); }
+  50%  { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0.25; transform: scale(0.92); }
+}
+
+@keyframes cursorBlink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes cpIn {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cpOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-12px) scale(0.97); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes toastOut {
+  to   { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+}
+
+.bg-stack {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-aurora {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 52% 38% at 15% 6%, rgba(168, 85, 247, 0.22), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 86% 24%, rgba(34, 211, 238, 0.14), transparent 64%),
+    radial-gradient(ellipse 46% 36% at 50% 92%, rgba(236, 72, 153, 0.1), transparent 64%);
+  animation: auroraDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+[data-theme="matcha"] .bg-aurora {
+  background:
+    radial-gradient(ellipse 52% 38% at 15% 6%, rgba(163, 230, 53, 0.16), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 86% 24%, rgba(34, 197, 94, 0.13), transparent 64%),
+    radial-gradient(ellipse 46% 36% at 50% 92%, rgba(74, 222, 128, 0.08), transparent 64%);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 84% 62% at 50% 18%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 62% at 50% 18%, #000 32%, transparent 100%);
+}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.68) 100%);
+}
+
+.stealth-cloak {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 76% 68% at 50% 45%, transparent 46%, rgba(88, 28, 135, 0.24) 86%, rgba(10, 6, 24, 0.62) 100%);
+  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.3);
+  transition: opacity 0.42s var(--ease-out);
+}
+
+[data-theme="matcha"] .stealth-cloak {
+  background: radial-gradient(ellipse 76% 68% at 50% 45%, transparent 46%, rgba(54, 83, 20, 0.22) 86%, rgba(7, 14, 7, 0.58) 100%);
+  box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.28);
+}
+
+body.stealth-demo-on .stealth-cloak {
+  opacity: 1;
+}
+
+.container {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.nav-wrap {
+  position: sticky;
+  top: calc(14px + var(--safe-top));
+  z-index: 80;
+  padding: 0 20px;
+}
+
+.navbar {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: rgba(13, 13, 22, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 36px;
+  right: 36px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--pink), var(--cyan), transparent);
+  background-size: 200% 100%;
+  opacity: 0.68;
+  animation: gradientShift 7s ease infinite;
+  pointer-events: none;
+}
+
+.navbar.scrolled {
+  background: rgba(9, 9, 16, 0.92);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.navbar.scrolled::before {
+  opacity: 1;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-ghost-svg {
+  width: 26px;
+  height: 28px;
+  filter: drop-shadow(0 2px 8px var(--glow));
+  transition: transform 0.28s var(--spring);
+}
+
+.nav-brand:hover .nav-ghost-svg {
+  transform: translateY(-1.5px) scale(1.09) rotate(5deg);
+}
+
+.nav-brand-text {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.status-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+body.stealth-demo-on .status-dot {
+  background: var(--violet);
+  box-shadow: 0 0 12px var(--violet);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: color 0.18s, background-color 0.18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.24s var(--spring);
+}
+
+.cmd-trigger:hover {
+  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(168, 85, 247, 0.42);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+[data-theme="matcha"] .cmd-trigger:hover {
+  background: rgba(163, 230, 53, 0.14);
+  border-color: rgba(163, 230, 53, 0.42);
+}
+
+.cmd-trigger kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.24s var(--spring), background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.24s var(--spring);
+}
+
+.icon-btn:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: var(--text);
+  transform: translateY(-1.5px);
+}
+
+[data-theme="matcha"] .icon-btn:hover {
+  background: rgba(163, 230, 53, 0.14);
+  border-color: rgba(163, 230, 53, 0.45);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: transform 0.24s var(--spring), box-shadow 0.24s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  padding: 8px 15px;
+  font-size: 13px;
+  height: 38px;
+}
+
+.btn-primary {
+  background: var(--grad);
+  background-size: 200% 200%;
+  color: #fff;
+  box-shadow: 0 8px 24px var(--glow);
+  animation: gradientShift 6s ease infinite;
+}
+
+[data-theme="matcha"] .btn-primary {
+  color: #061006;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-shine);
+  transform: translateX(-100%);
+  transition: transform 0.65s var(--ease-out);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px var(--glow);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: var(--border-hover);
+  transform: translateY(-1.5px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn svg {
+  transition: transform 0.24s var(--spring);
+}
+
+.btn:hover .ico-arrow-ne {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover .ico-spark {
+  transform: rotate(22deg) scale(1.12);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+  width: min(1100px, 100%);
+  margin: 10px auto 0;
+  padding: 12px;
+  border-radius: 24px;
+  background: rgba(12, 12, 20, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-hover);
+  box-shadow: var(--shadow-lg);
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+.mobile-drawer a {
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.mobile-drawer a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.hero {
+  padding: 76px 0 64px;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+
+.eyebrow-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--grad-soft);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 10.5px;
+}
+
+[data-theme="matcha"] .eyebrow-tag {
+  border-color: rgba(163, 230, 53, 0.35);
+}
+
+.hero h1 {
+  font-size: clamp(2.55rem, 6.2vw, 4.65rem);
+  font-weight: 800;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  max-width: 15ch;
+  margin: 0 auto 20px;
+}
+
+.grad-text {
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 7s ease infinite;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--text-dim);
+  max-width: 59ch;
+  margin: 0 auto 30px;
+  line-height: 1.66;
+}
+
+.hero-sub strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+}
+
+.hero-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-metric b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stage-wrap {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.stage-glow {
+  position: absolute;
+  inset: -20px 8% auto;
+  height: 230px;
+  background: radial-gradient(ellipse at center, var(--glow), transparent 72%);
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+
+body.stealth-demo-on .stage-glow {
+  opacity: 1;
+}
+
+.vault-window {
+  position: relative;
+  z-index: 1;
+  background: rgba(13, 13, 23, 0.88);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.stealth-demo-on .vault-window {
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: var(--shadow-lg), 0 0 48px var(--glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="matcha"].stealth-demo-on .vault-window {
+  border-color: rgba(163, 230, 53, 0.5);
+}
+
+.vault-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 44px;
+  right: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--pink), var(--cyan), transparent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.vw-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  flex-wrap: wrap;
+}
+
+.vw-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vw-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.vw-dots span:nth-child(1) { background: rgba(255, 77, 109, 0.78); }
+.vw-dots span:nth-child(2) { background: rgba(251, 191, 36, 0.78); }
+.vw-dots span:nth-child(3) { background: rgba(34, 211, 170, 0.78); }
+
+.vw-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.vw-stealth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background-color 0.22s, border-color 0.22s, color 0.22s, box-shadow 0.25s;
+}
+
+.vw-stealth-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.vw-stealth-btn.active {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: var(--violet);
+  color: var(--text);
+  box-shadow: 0 0 22px var(--glow-soft);
+}
+
+[data-theme="matcha"] .vw-stealth-btn.active {
+  background: rgba(163, 230, 53, 0.18);
+}
+
+.vw-body {
+  padding: 20px;
+}
+
+.vw-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.vw-mascot-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mascot-box {
+  position: relative;
+  width: 48px;
+  height: 50px;
+  flex-shrink: 0;
+  animation: ghostFloat 4s ease-in-out infinite;
+}
+
+.mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mascot-face {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mascot-eyes {
+  display: flex;
+  gap: 8px;
+}
+
+.mascot-eye {
+  width: 7px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f5f5fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+.mascot-pupil {
+  width: 3.4px;
+  height: 4.4px;
+  border-radius: 999px;
+  background: #080810;
+  transition: transform 0.08s linear;
+}
+
+.mascot-shades {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translate(-50%, -10px) scale(0.84);
+  transition: transform 0.34s var(--spring), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.mascot-lens {
+  width: 13px;
+  height: 7.5px;
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(135deg, #0f0f1a 0%, #24183a 60%, #101824 100%);
+  border: 1.2px solid var(--violet);
+  position: relative;
+  overflow: hidden;
+}
+
+.mascot-lens::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 4px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.38);
+  transform: rotate(24deg);
+}
+
+.mascot-bridge {
+  width: 4px;
+  height: 1.5px;
+  background: var(--violet);
+}
+
+.mascot-box.stealth .mascot-shades {
+  opacity: 1;
+  transform: translate(-50%, 1px) scale(1);
+}
+
+.mascot-box.glint .mascot-lens::after {
+  animation: shadeGlint 0.55s var(--ease-out);
+}
+
+.mascot-mouth {
+  width: 8px;
+  height: 3.5px;
+  border-bottom: 1.6px solid var(--cyan);
+  border-radius: 0 0 8px 8px;
+}
+
+.vw-status-meta strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vw-status-meta span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cyan);
+}
+
+.segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segmented::-webkit-scrollbar {
+  display: none;
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  color: #fff;
+}
+
+[data-theme="matcha"] .seg-btn.active {
+  color: #061006;
+}
+
+.sliding-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--grad);
+  background-size: 200% 200%;
+  box-shadow: 0 4px 16px var(--glow);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.34s var(--spring), width 0.3s var(--spring), height 0.28s var(--ease-out), opacity 0.18s ease;
+  will-change: transform, width;
+}
+
+.segmented-soft .sliding-pill {
+  background: rgba(168, 85, 247, 0.22);
+  border: 1px solid var(--violet);
+  box-shadow: 0 0 18px var(--glow-soft);
+}
+
+[data-theme="matcha"] .segmented-soft .sliding-pill {
+  background: rgba(163, 230, 53, 0.18);
+}
+
+[data-theme="matcha"] .segmented-soft .seg-btn.active {
+  color: var(--text);
+}
+
+.vw-panel {
+  animation: frostedReveal 0.34s var(--ease-out);
+}
+
+.demo-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.demo-search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.demo-search-box:focus-within {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.demo-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.demo-search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.demo-quota {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.demo-quota-left {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.demo-quota-bar {
+  flex: 1;
+  min-width: 90px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.dq-active { width: 34%; background: var(--grad); border-radius: 999px; }
+.dq-trash  { width: 7%; background: var(--danger); border-radius: 999px; }
+.dq-ver    { width: 5%; background: var(--warning); border-radius: 999px; }
+
+.demo-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-file-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+}
+
+.demo-file-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(168, 85, 247, 0.34);
+  transform: translateY(-1px);
+}
+
+[data-theme="matcha"] .demo-file-row:hover {
+  border-color: rgba(163, 230, 53, 0.34);
+}
+
+.demo-file-row.frosted {
+  animation: frostedReveal 0.42s var(--ease-out);
+}
+
+.df-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e9d5ff;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--spring), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+[data-theme="matcha"] .df-ico {
+  background: rgba(163, 230, 53, 0.14);
+  color: #ecfccb;
+}
+
+.df-ico.ico-doc {
+  background: rgba(34, 211, 238, 0.13);
+  color: #67e8f9;
+}
+
+.df-ico.ico-zip {
+  background: rgba(251, 191, 36, 0.13);
+  color: #fde68a;
+}
+
+.demo-file-row:hover .df-ico {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.df-ico .svg-shackle {
+  transition: transform 0.32s var(--spring);
+  transform-origin: 16px 11px;
+}
+
+.demo-file-row[data-locked="false"] .df-ico .svg-shackle {
+  transform: translateY(-2.4px) rotate(14deg);
+}
+
+.df-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.df-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+
+.df-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.pill-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.pill-aes {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.38);
+  color: #e9d5ff;
+}
+
+[data-theme="matcha"] .pill-aes {
+  background: rgba(163, 230, 53, 0.18);
+  border-color: rgba(163, 230, 53, 0.4);
+  color: #ecfccb;
+}
+
+.pill-pub {
+  background: rgba(34, 211, 170, 0.14);
+  border-color: rgba(34, 211, 170, 0.34);
+  color: #5eead4;
+}
+
+.pill-hash {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.25);
+  color: #67e8f9;
+}
+
+.df-action {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.demo-file-row:hover .df-action {
+  border-color: var(--violet);
+  color: var(--text);
+  background: var(--glow-soft);
+}
+
+.vw-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.28);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.vw-telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vw-telemetry-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.demo-code-box {
+  border-radius: 16px;
+  background: rgba(6, 6, 12, 0.85);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.demo-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.demo-code-pre {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.demo-gutter {
+  color: var(--text-muted);
+  text-align: right;
+  user-select: none;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+}
+
+.tk-kw { color: #c084fc; }
+.tk-fn { color: #fbbf24; }
+.tk-str { color: #22d3aa; }
+.tk-num { color: #f472b6; }
+.tk-op { color: #67e8f9; }
+
+.demo-share-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.demo-share-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-share-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-url-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cyan);
+  overflow: hidden;
+}
+
+.demo-url-box span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.demo-toggle-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.mini-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.mini-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.24s var(--spring);
+}
+
+.mini-switch:checked {
+  background: var(--violet);
+}
+
+.mini-switch:checked::after {
+  transform: translateX(16px);
+}
+
+.section {
+  padding: 88px 0;
+  position: relative;
+}
+
+.section-head {
+  max-width: 700px;
+  margin-bottom: 44px;
+}
+
+.section-head.center {
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.85rem, 4vw, 2.88rem);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.07;
+  margin-bottom: 14px;
+}
+
+.section-head p {
+  font-size: 15.5px;
+  color: var(--text-dim);
+  line-height: 1.66;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 26px;
+  overflow: hidden;
+  transition: border-color 0.26s var(--ease-out), transform 0.26s var(--ease-out), background-color 0.26s var(--ease-out);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--glow-soft), transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  border-color: rgba(168, 85, 247, 0.36);
+  background: var(--surface-strong);
+  transform: translateY(-2px);
+}
+
+[data-theme="matcha"] .card:hover {
+  border-color: rgba(163, 230, 53, 0.36);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+
+.card-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--grad-soft);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  margin-bottom: 16px;
+  transition: transform 0.32s var(--spring), border-color 0.25s, box-shadow 0.28s;
+}
+
+.card:hover .card-ico {
+  transform: scale(1.06);
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow: 0 8px 22px var(--glow-soft);
+}
+
+[data-theme="matcha"] .card:hover .card-ico {
+  border-color: rgba(163, 230, 53, 0.45);
+}
+
+.anim-lock .shackle {
+  transition: transform 0.34s var(--spring);
+  transform-origin: 15px 11px;
+}
+
+.card:hover .anim-lock .shackle {
+  transform: translateY(-2.4px) rotate(10deg);
+}
+
+.anim-lock .keyhole {
+  transition: fill 0.25s ease;
+}
+
+.card:hover .anim-lock .keyhole {
+  fill: var(--cyan);
+}
+
+.anim-eye .iris {
+  transition: transform 0.34s var(--spring);
+  transform-origin: 12px 12px;
+}
+
+.card:hover .anim-eye .iris {
+  transform: scale(1.25) translateX(1.5px);
+}
+
+.anim-link .link-a,
+.anim-link .link-b {
+  transition: transform 0.32s var(--spring);
+}
+
+.card:hover .anim-link .link-a {
+  transform: translate(-1.2px, 1.2px);
+}
+
+.card:hover .anim-link .link-b {
+  transform: translate(1.2px, -1.2px);
+}
+
+.anim-folder .folder-front {
+  transition: transform 0.34s var(--spring);
+  transform-origin: 12px 19px;
+}
+
+.card:hover .anim-folder .folder-front {
+  transform: skewX(-6deg) scaleY(0.92);
+}
+
+.anim-cmd .cmd-cursor {
+  animation: cursorBlink 1.1s steps(2, start) infinite;
+}
+
+.anim-pwa .pwa-wave {
+  transform-origin: 12px 10px;
+}
+
+.card:hover .anim-pwa .pwa-wave {
+  animation: signalWave 1.1s var(--ease-out) infinite;
+}
+
+.card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.64;
+}
+
+.bento-visual {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(6, 6, 12, 0.72);
+  border: 1px solid var(--border);
+}
+
+.cipher-packet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.cp-seg {
+  padding: 10px 8px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: border-color 0.22s, transform 0.24s var(--spring);
+}
+
+.card:hover .cp-seg.hl {
+  transform: translateY(-2px);
+}
+
+.cp-seg strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 3px;
+  font-size: 11.5px;
+}
+
+.cp-seg span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.cp-seg.hl {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+[data-theme="matcha"] .cp-seg.hl {
+  border-color: rgba(163, 230, 53, 0.4);
+  background: rgba(163, 230, 53, 0.1);
+}
+
+.chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.spec-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.spec-chip.danger {
+  color: #fda4af;
+  border-color: rgba(255, 77, 109, 0.28);
+  background: rgba(255, 77, 109, 0.08);
+  text-decoration: line-through;
+}
+
+.mini-cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.44);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.mini-cmd:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.mini-cmd kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10.5px;
+}
+
+.arch-panel {
+  padding: 30px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.arch-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.arch-node {
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: rgba(8, 8, 16, 0.8);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: transform 0.24s var(--ease-out), border-color 0.24s;
+}
+
+.arch-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+}
+
+.arch-node.accent {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.08);
+}
+
+[data-theme="matcha"] .arch-node.accent {
+  border-color: rgba(163, 230, 53, 0.4);
+  background: rgba(163, 230, 53, 0.08);
+}
+
+.arch-step {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+.arch-node strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.arch-node span {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  display: block;
+}
+
+.arch-arrow {
+  width: 34px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.arch-arrow line {
+  stroke: var(--violet);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: flowPulse 1.4s linear infinite;
+}
+
+.arch-arrow path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.sec-tile {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.22s, transform 0.22s var(--ease-out);
+}
+
+.sec-tile:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.sec-tile code {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.sec-tile h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sec-tile p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.58;
+}
+
+.compare-wrap {
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.compare-table th.col-gv,
+.compare-table td.col-gv {
+  background: rgba(168, 85, 247, 0.07);
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-theme="matcha"] .compare-table th.col-gv,
+[data-theme="matcha"] .compare-table td.col-gv {
+  background: rgba(163, 230, 53, 0.07);
+}
+
+.cmp-yes {
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cmp-no {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.agent-hub {
+  border-radius: 28px;
+  background: rgba(14, 14, 24, 0.86);
+  border: 1px solid rgba(168, 85, 247, 0.36);
+  box-shadow: var(--shadow-lg), 0 0 46px var(--glow-soft);
+  overflow: hidden;
+}
+
+[data-theme="matcha"] .agent-hub {
+  background: rgba(12, 18, 13, 0.88);
+  border-color: rgba(163, 230, 53, 0.36);
+}
+
+.agent-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.agent-hub-body {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: 20px;
+  padding: 24px;
+}
+
+.code-card {
+  border-radius: 18px;
+  background: rgba(5, 5, 11, 0.88);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.code-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.code-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.copy-btn:hover {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: var(--violet);
+}
+
+[data-theme="matcha"] .copy-btn:hover {
+  background: rgba(163, 230, 53, 0.18);
+}
+
+.copy-btn.copied {
+  color: var(--success);
+  border-color: rgba(34, 211, 170, 0.5);
+  background: rgba(34, 211, 170, 0.12);
+}
+
+.copy-btn.copied .chk-path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: checkDraw 0.28s var(--ease-out) forwards;
+}
+
+.code-pre {
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  line-height: 1.68;
+  color: #d8d8ec;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 390px;
+}
+
+.agent-guardrails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guard-item {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.guard-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--grad-soft);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+[data-theme="matcha"] .guard-num {
+  border-color: rgba(163, 230, 53, 0.38);
+}
+
+.guard-item strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 3px;
+}
+
+.guard-item span {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  display: block;
+}
+
+.setup-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.step-idx {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--grad-soft);
+  border: 1px solid rgba(168, 85, 247, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[data-theme="matcha"] .step-idx {
+  border-color: rgba(163, 230, 53, 0.36);
+}
+
+.step-content h3,
+.step-content h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.step-content > p {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.env-table-wrap {
+  margin-top: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.env-table th,
+.env-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.env-table tr:last-child td {
+  border-bottom: none;
+}
+
+.env-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.env-table code {
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+.env-req {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+}
+
+[data-theme="matcha"] .env-req {
+  background: rgba(163, 230, 53, 0.16);
+  color: #ecfccb;
+}
+
+.env-opt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+}
+
+.kbd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.kbd-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), border-color 0.2s, background-color 0.2s;
+}
+
+.kbd-card:hover,
+.kbd-card.pressed {
+  border-color: var(--violet);
+  background: var(--surface-strong);
+  transform: translateY(-2px);
+}
+
+.kbd-card.pressed {
+  transform: scale(0.97);
+}
+
+.keycaps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.keycap {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+
+.kbd-card strong {
+  font-size: 14px;
+}
+
+.kbd-card span {
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.stack-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+
+.stack-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.faq-item.open {
+  border-color: rgba(168, 85, 247, 0.38);
+  background: var(--surface-strong);
+}
+
+[data-theme="matcha"] .faq-item.open {
+  border-color: rgba(163, 230, 53, 0.38);
+}
+
+.faq-q {
+  width: 100%;
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.faq-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: transform 0.28s var(--spring), border-color 0.2s, color 0.2s;
+}
+
+.faq-item.open .faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.faq-a-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-out);
+}
+
+.faq-item.open .faq-a-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq-a-inner {
+  overflow: hidden;
+}
+
+.faq-a {
+  padding: 0 20px 18px;
+  font-size: 13.8px;
+  color: var(--text-dim);
+  line-height: 1.66;
+}
+
+.cta-box {
+  position: relative;
+  padding: 58px 32px;
+  border-radius: 32px;
+  background: rgba(15, 15, 26, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  inset: -40% 20% auto;
+  height: 240px;
+  background: radial-gradient(ellipse at center, var(--glow), transparent 70%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.cta-mascot {
+  margin: 0 auto 18px;
+  width: 72px;
+  height: 76px;
+}
+
+.cta-mascot .mascot-face {
+  top: 22px;
+  width: 48px;
+  height: 30px;
+  gap: 6px;
+}
+
+.cta-mascot .mascot-eyes {
+  gap: 12px;
+}
+
+.cta-mascot .mascot-eye {
+  width: 10px;
+  height: 13px;
+}
+
+.cta-mascot .mascot-pupil {
+  width: 4.5px;
+  height: 6px;
+}
+
+.cta-mascot .mascot-mouth {
+  width: 12px;
+  height: 5px;
+}
+
+.cta-box h2 {
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.cta-box p {
+  font-size: 15.5px;
+  color: var(--text-dim);
+  max-width: 52ch;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 0 calc(36px + var(--safe-bottom));
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.footer-creator a {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--violet);
+}
+
+.cp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(84px + var(--safe-top)) 16px 20px;
+  animation: modalFadeIn 0.2s var(--ease-out);
+}
+
+.cp-modal.closing {
+  pointer-events: none;
+  animation: modalFadeOut 0.18s var(--ease-out) forwards;
+}
+
+.cp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cp-box {
+  position: relative;
+  z-index: 1;
+  width: min(540px, 100%);
+  border-radius: 24px;
+  background: rgba(14, 14, 24, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-lg), 0 0 42px var(--glow-soft);
+  overflow: hidden;
+  animation: cpIn 0.26s var(--spring);
+}
+
+.cp-modal.closing .cp-box {
+  animation: cpOut 0.18s var(--ease-out) forwards;
+}
+
+.cp-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--violet);
+}
+
+.cp-head input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.cp-head input::placeholder {
+  color: var(--text-muted);
+}
+
+.cp-esc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.cp-list {
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cp-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s, transform 0.18s var(--spring);
+}
+
+.cp-row:hover,
+.cp-row.active {
+  background: var(--grad);
+  color: #fff;
+  transform: translateX(2px);
+}
+
+[data-theme="matcha"] .cp-row:hover,
+[data-theme="matcha"] .cp-row.active {
+  color: #061006;
+}
+
+.cp-row-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-root {
+  position: fixed;
+  bottom: calc(22px + var(--safe-bottom));
+  right: 22px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: rgba(14, 14, 24, 0.94);
+  border: 1px solid rgba(34, 211, 170, 0.45);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  box-shadow: var(--shadow-md);
+  animation: toastIn 0.26s var(--ease-out);
+}
+
+.toast.out {
+  animation: toastOut 0.22s var(--ease-out) forwards;
+}
+
+@media (max-width: 980px) {
+  .span-7, .span-5, .span-6 { grid-column: span 12; }
+  .arch-flow { grid-template-columns: 1fr; }
+  .arch-arrow { transform: rotate(90deg); margin: 0 auto; }
+  .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-hub-body { grid-template-columns: 1fr; }
+  .kbd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-share-grid { grid-template-columns: 1fr; }
+  .demo-toolbar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .nav-links, .nav-badge, .nav-desktop-cta, .cmd-trigger { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .hero { padding: 48px 0 44px; }
+  .section { padding: 56px 0; }
+  .vw-body { padding: 14px; }
+  .cipher-packet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-grid { grid-template-columns: 1fr; }
+  .kbd-grid { grid-template-columns: 1fr; }
+  .step-card { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+  .cta-box { padding: 40px 20px; }
+  .toast-root { left: 16px; right: 16px; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body data-theme="default">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<div class="bg-stack" aria-hidden="true">
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-vignette"></div>
+</div>
+<div class="stealth-cloak" aria-hidden="true"></div>
+
+<div class="nav-wrap">
+  <header class="navbar" id="navbar">
+    <a href="#" class="nav-brand" aria-label="GhostVault home">
+      <svg class="nav-ghost-svg" viewBox="0 0 64 68" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGhostGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--violet)"/>
+            <stop offset="50%" stop-color="var(--pink)"/>
+            <stop offset="100%" stop-color="var(--cyan)"/>
+          </linearGradient>
+        </defs>
+        <path d="M8 32C8 14 19 5 32 5s24 9 24 27v25q-6 7-12 0t-12 0-12 0-12 0Z" fill="rgba(20,20,34,0.92)" stroke="url(#navGhostGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="29" rx="3.2" ry="4.2" fill="#f5f5fa"/>
+        <ellipse cx="40" cy="29" rx="3.2" ry="4.2" fill="#f5f5fa"/>
+        <path d="M27 39q5 4 10 0" stroke="var(--cyan)" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand-text">GhostVault</span>
+      <span class="nav-badge"><span class="status-dot"></span>OSS · v2</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#security">Security</a>
+      <a class="nav-link" href="#agent-setup">AI Agent</a>
+      <a class="nav-link" href="#setup">Setup</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="cmd-trigger" id="nav-cmd-btn" aria-label="Open command palette">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch Violet or Matcha theme" title="Toggle Violet / Matcha theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a href="https://github.com/thekaifansari01/ghostvault" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href="https://vault.kaifansari.me" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-desktop-cta">
+        <span>Open Vault</span>
+        <svg class="ico-arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="17" height="17"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#features">Features</a>
+    <a href="#security">Security Architecture</a>
+    <a href="#agent-setup">AI Agent 1-Shot Setup</a>
+    <a href="#setup">Manual Setup &amp; Deploy</a>
+    <a href="#shortcuts">Shortcuts &amp; Stack</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://vault.kaifansari.me" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:6px;">Open Live Vault ↗</a>
+  </nav>
+</div>
+
+<main id="main-content">
+  <section class="hero" aria-label="GhostVault Overview">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="eyebrow-tag">Zero Traces</span>
+        <span>FastAPI + Backblaze B2 · Web Crypto AES-256-GCM</span>
+      </div>
+
+      <h1>Your Files. Your Rules. <span class="grad-text">Zero Traces.</span></h1>
+
+      <p class="hero-sub">
+        A single-user, stateless cloud vault engineered for privacy and speed.
+        <strong>RAM-only JWT sessions</strong>, <strong>browser-side AES-256-GCM encryption</strong>,
+        <strong>500 MB direct presigned transfers</strong>, bot-safe burn-after-read Ghost Links, and permanent public embeds — with zero framework bloat.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#agent-setup" class="btn btn-primary">
+          <svg class="ico-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+          <span>Deploy with AI Agent</span>
+        </a>
+        <a href="https://vault.kaifansari.me" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span>Open Live Vault</span>
+          <svg class="ico-arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="https://github.com/thekaifansari01/ghostvault" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <span>GitHub Repo</span>
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <span class="hero-metric"><b>500 MB</b> direct upload</span>
+        <span class="hero-metric"><b>AES-256-GCM</b> 200k PBKDF2</span>
+        <span class="hero-metric"><b>0</b> cookies or localStorage tokens</span>
+        <span class="hero-metric"><b>10 GB</b> B2 free-tier ready</span>
+      </div>
+
+      <div class="stage-wrap reveal visible">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="vault-window" id="demo-window">
+          <div class="vw-chrome">
+            <div class="vw-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="vw-url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>vault.kaifansari.me</span>
+            </div>
+            <button type="button" class="vw-stealth-btn" id="demo-stealth-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="demo-stealth-label">stealth: off</span>
+            </button>
+          </div>
+
+          <div class="vw-body">
+            <div class="vw-top-row">
+              <div class="vw-mascot-chip">
+                <div class="mascot-box" id="hero-mascot" aria-hidden="true">
+                  <svg class="mascot-svg" viewBox="0 0 64 68" fill="none">
+                    <defs>
+                      <linearGradient id="heroMascotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--violet)"/>
+                        <stop offset="50%" stop-color="var(--pink)"/>
+                        <stop offset="100%" stop-color="var(--cyan)"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M8 32C8 14 19 5 32 5s24 9 24 27v25q-6 7-12 0t-12 0-12 0-12 0Z" fill="rgba(22,22,38,0.94)" stroke="url(#heroMascotGrad)" stroke-width="2.4" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="mascot-face">
+                    <div class="mascot-eyes">
+                      <span class="mascot-eye"><span class="mascot-pupil"></span></span>
+                      <span class="mascot-eye"><span class="mascot-pupil"></span></span>
+                    </div>
+                    <div class="mascot-shades">
+                      <span class="mascot-lens"></span>
+                      <span class="mascot-bridge"></span>
+                      <span class="mascot-lens"></span>
+                    </div>
+                    <span class="mascot-mouth"></span>
+                  </div>
+                </div>
+                <div class="vw-status-meta">
+                  <strong id="demo-headline">interactive vault preview</strong>
+                  <span id="demo-subline">click stealth, filter rows, or press ⌘K</span>
+                </div>
+              </div>
+
+              <div class="segmented" id="demo-tabs" role="tablist" aria-label="Interactive preview modes">
+                <button type="button" class="seg-btn active" data-demo-tab="stash" role="tab" aria-selected="true">stash</button>
+                <button type="button" class="seg-btn" data-demo-tab="preview" role="tab" aria-selected="false">code editor</button>
+                <button type="button" class="seg-btn" data-demo-tab="share" role="tab" aria-selected="false">ghost link</button>
+              </div>
+            </div>
+
+            <div class="vw-panel" id="demo-panel-stash">
+              <div class="demo-toolbar">
+                <div class="demo-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="demo-search-input" placeholder="filter stash or #tag (try #keys or .md)..." autocomplete="off" spellcheck="false" aria-label="Filter demo files">
+                </div>
+                <div class="demo-quota">
+                  <span class="demo-quota-left"><b>4.4 GB</b> / 10 GB</span>
+                  <div class="demo-quota-bar" aria-hidden="true">
+                    <span class="dq-active"></span>
+                    <span class="dq-trash"></span>
+                    <span class="dq-ver"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-files" id="demo-file-list">
+                <div class="demo-file-row" data-demo-file="0" data-plain="production.env" data-tags="#keys env secret" data-locked="true">
+                  <div class="df-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                      <path class="svg-shackle" d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                      <circle cx="12" cy="16" r="1.3" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <div class="df-info">
+                    <div class="df-name">
+                      <span class="df-title">★ production.env.gvenc</span>
+                      <span class="pill-tag pill-aes">AES-256</span>
+                      <span class="pill-tag pill-hash">#keys</span>
+                    </div>
+                    <div class="df-meta">4.2 KB · GVENC1 header · RAM-only passphrase</div>
+                  </div>
+                  <span class="df-action">unlock</span>
+                </div>
+
+                <div class="demo-file-row" data-demo-file="1" data-plain="architecture-spec.md" data-tags="#docs markdown pub" data-locked="false">
+                  <div class="df-ico ico-doc" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                      <path d="M14 2v6h6"/>
+                      <path d="M8 13h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div class="df-info">
+                    <div class="df-name">
+                      <span class="df-title">architecture-spec.md</span>
+                      <span class="pill-tag pill-pub">PUB</span>
+                      <span class="pill-tag pill-hash">#docs</span>
+                    </div>
+                    <div class="df-meta">48.6 KB · 3 snapshots saved · /p/ embed active</div>
+                  </div>
+                  <span class="df-action">encrypt</span>
+                </div>
+
+                <div class="demo-file-row" data-demo-file="2" data-plain="release-bundle.zip" data-tags="#builds zip archive" data-locked="false">
+                  <div class="df-ico ico-zip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                      <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+                    </svg>
+                  </div>
+                  <div class="df-info">
+                    <div class="df-name">
+                      <span class="df-title">release-bundle.zip</span>
+                      <span class="pill-tag pill-hash">#builds</span>
+                    </div>
+                    <div class="df-meta">142.8 MB · direct B2 S3v4 transfer · inspectable ZIP tree</div>
+                  </div>
+                  <span class="df-action">encrypt</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vw-panel hidden" id="demo-panel-preview">
+              <div class="demo-code-box">
+                <div class="demo-code-bar">
+                  <span>crypto.js · Web Crypto AES-256-GCM</span>
+                  <span>Ctrl+F find · Ctrl+S auto-snapshot</span>
+                </div>
+                <div class="demo-code-pre">
+                  <div class="demo-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</div>
+                  <code><span class="tk-kw">const</span> MAGIC <span class="tk-op">=</span> <span class="tk-kw">new</span> <span class="tk-fn">TextEncoder</span>().<span class="tk-fn">encode</span>(<span class="tk-str">'GVENC1'</span>);
+<span class="tk-kw">const</span> ITERATIONS <span class="tk-op">=</span> <span class="tk-num">200000</span>;
+<span class="tk-kw">export async function</span> <span class="tk-fn">encryptBuffer</span>(buf, passphrase) {
+  <span class="tk-kw">const</span> salt <span class="tk-op">=</span> crypto.<span class="tk-fn">getRandomValues</span>(<span class="tk-kw">new</span> <span class="tk-fn">Uint8Array</span>(<span class="tk-num">16</span>));
+  <span class="tk-kw">const</span> iv <span class="tk-op">=</span> crypto.<span class="tk-fn">getRandomValues</span>(<span class="tk-kw">new</span> <span class="tk-fn">Uint8Array</span>(<span class="tk-num">12</span>));
+  <span class="tk-kw">const</span> key <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-fn">deriveKey</span>(passphrase, salt, [<span class="tk-str">'encrypt'</span>]);
+  <span class="tk-kw">return</span> crypto.subtle.<span class="tk-fn">encrypt</span>({ name: <span class="tk-str">'AES-GCM'</span>, iv }, key, buf);
+}</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="vw-panel hidden" id="demo-panel-share">
+              <div class="demo-share-grid">
+                <div class="demo-share-card">
+                  <h4><span>Ghost Link</span><span class="pill-tag pill-aes" id="demo-share-badge">1h · revocable</span></h4>
+                  <div class="segmented segmented-soft" id="demo-ttl-tabs">
+                    <button type="button" class="seg-btn" data-ttl="10m">10m</button>
+                    <button type="button" class="seg-btn active" data-ttl="1h">1h</button>
+                    <button type="button" class="seg-btn" data-ttl="24h">24h</button>
+                    <button type="button" class="seg-btn" data-ttl="7d">7d</button>
+                  </div>
+                  <label class="demo-toggle-line">
+                    <span>Burn after 1 download (bot-safe)</span>
+                    <input type="checkbox" class="mini-switch" id="demo-burn-check">
+                  </label>
+                  <div class="demo-url-box">
+                    <span id="demo-ghost-url">https://vault.kaifansari.me/s/k9x2mP4a</span>
+                  </div>
+                </div>
+                <div class="demo-share-card">
+                  <h4><span>Public Embed</span><span class="pill-tag pill-pub">CORS * · /p/ &amp; /e/</span></h4>
+                  <p style="font-size:12.5px;color:var(--text-dim);">Publish permanent, revocable direct URLs and iframe viewers for images, videos, PDFs, Office docs, and code. Encrypted <code>.gvenc</code> files are strictly blocked from publishing.</p>
+                  <div class="demo-url-box">
+                    <span>&lt;iframe src="https://vault.kaifansari.me/e/v7rQ2nLx"&gt;&lt;/iframe&gt;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vw-telemetry">
+            <span class="vw-telemetry-item"><span class="vw-telemetry-dot"></span><span>session: RAM-only HS256 (15m)</span></span>
+            <span class="vw-telemetry-item" id="demo-telemetry-cipher">cipher: PBKDF2 200,000 · AES-256-GCM</span>
+            <span class="vw-telemetry-item">storage: Backblaze B2 S3v4 Direct</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Core Capabilities</span>
+        <h2>Built like an internal security tool, not a bloated cloud drive.</h2>
+        <p>Every feature maps directly to real, zero-dependency modules running on FastAPI and Backblaze B2 — engineered for instant response even on legacy hardware.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="card span-7 reveal">
+          <div class="card-ico">
+            <svg class="anim-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <path class="shackle" d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+              <circle class="keyhole" cx="12" cy="16" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Client-Side Stealth AES-256-GCM</h3>
+          <p>Encrypt up to 100 MB directly inside your browser via Web Crypto before a single byte touches the network. Keys are derived with PBKDF2-SHA256 at 200,000 iterations, wrapped in a custom <code>GVENC1</code> binary envelope, and optionally cached in RAM only until tab close or Panic Lock.</p>
+          <div class="bento-visual">
+            <div class="cipher-packet">
+              <div class="cp-seg hl"><strong>GVENC1</strong><span>6B Magic Header</span></div>
+              <div class="cp-seg"><strong>Salt</strong><span>16B CSPRNG</span></div>
+              <div class="cp-seg"><strong>Nonce IV</strong><span>12B AES-GCM</span></div>
+              <div class="cp-seg hl"><strong>Ciphertext</strong><span>Auth-Tagged</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-5 reveal">
+          <div class="card-ico">
+            <svg class="anim-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle class="iris" cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3>Universal Preview, Editor &amp; Snapshots</h3>
+          <p>Inspect syntax-highlighted code with line numbers and <code>Ctrl+F</code>, rendered Markdown, XLSX/CSV tables, DOCX, PDF.js, ZIP trees, and pan/zoom images. Edit text or encrypted files inline — every save automatically stores up to 3 restorable snapshots.</p>
+          <div class="chip-cloud">
+            <span class="spec-chip">Prism Code</span>
+            <span class="spec-chip">Markdown</span>
+            <span class="spec-chip">PDF.js</span>
+            <span class="spec-chip">DOCX / XLSX</span>
+            <span class="spec-chip">ZIP Tree</span>
+            <span class="spec-chip">SHA-256 Verify</span>
+            <span class="spec-chip">3x Snapshots</span>
+          </div>
+        </article>
+
+        <article class="card span-6 reveal">
+          <div class="card-ico">
+            <svg class="anim-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <path class="link-a" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path class="link-b" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </div>
+          <h3>Ghost Links &amp; Permanent Public Embeds</h3>
+          <p>Share private files via clean revocable <code>/s/</code> links with 10m–7d expiry, Argon2id link passwords (auto-locks after 10 wrong tries), and bot-safe burn-after-read so WhatsApp or Telegram previews never burn your link. Need public hosting? Publish permanent <code>/p/</code> direct URLs and <code>/e/</code> embed viewers.</p>
+          <div class="chip-cloud">
+            <span class="spec-chip">Burn After 1 DL</span>
+            <span class="spec-chip">Anti-Bot Safe</span>
+            <span class="spec-chip">Argon2id Link PW</span>
+            <span class="spec-chip">CORS * /p/ Direct</span>
+            <span class="spec-chip">/e/ Embed Stage</span>
+          </div>
+        </article>
+
+        <article class="card span-6 reveal">
+          <div class="card-ico">
+            <svg class="anim-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+              <path class="folder-front" d="M2 10h20"/>
+            </svg>
+          </div>
+          <h3>Nested Folders, Browser ZIP &amp; 7-Day Graveyard</h3>
+          <p>Drag entire directories while keeping exact nesting or flattening into the active folder, with smart junk filtering and conflict resolution (skip, keep both, replace). Download folders as client-side ZIPs, and recover deleted files from the 7-day auto-expiring Graveyard.</p>
+          <div class="chip-cloud">
+            <span class="spec-chip danger">node_modules</span>
+            <span class="spec-chip danger">.git</span>
+            <span class="spec-chip danger">__pycache__</span>
+            <span class="spec-chip danger">.DS_Store</span>
+            <span class="spec-chip">Client JSZip</span>
+            <span class="spec-chip">7d Auto-Purge</span>
+          </div>
+        </article>
+
+        <article class="card span-7 reveal">
+          <div class="card-ico">
+            <svg class="anim-cmd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <polyline points="4 17 10 11 4 5"/>
+              <line class="cmd-cursor" x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </div>
+          <h3>Keyboard-First Command Center</h3>
+          <p>Fuzzy-search files, folders, <code>#tags</code>, notes, and vault actions from anywhere with <code>⌘K</code>. Paste clipboard screenshots or snippets straight into your vault with <code>Ctrl+V</code>, or wipe RAM and lock the session instantaneously with <code>Ctrl+Shift+L</code>.</p>
+          <div class="bento-visual">
+            <button type="button" class="mini-cmd" id="bento-cmd-trigger" style="width:100%;">
+              <span>try live command palette right now...</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </div>
+        </article>
+
+        <article class="card span-5 reveal">
+          <div class="card-ico">
+            <svg class="anim-pwa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+              <path class="pwa-wave" d="M9.5 10.5a3.5 3.5 0 0 1 5 0"/>
+              <path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <h3>Installable PWA &amp; Share Target</h3>
+          <p>Install GhostVault as a native app on Android, iOS, or desktop. Service Worker registers a native OS <code>/share-target</code> so you can share files, links, or text straight from any mobile app into your vault.</p>
+          <div class="chip-cloud">
+            <span class="spec-chip">manifest.json</span>
+            <span class="spec-chip">Share Sheet</span>
+            <span class="spec-chip">Swipe Dismiss</span>
+            <span class="spec-chip">Bottom Sheets</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Zero-Trace Architecture</span>
+        <h2>Stateless by design. Private by math.</h2>
+        <p>Your files stream directly between your browser and your private Backblaze B2 bucket via short-lived S3v4 presigned URLs — FastAPI never buffers file bytes and never sees your encryption passphrase.</p>
+      </div>
+
+      <div class="arch-panel reveal">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-step">01 · CLIENT</div>
+            <strong>Your Browser</strong>
+            <span>Plaintext stays local. JWT &amp; optional passphrase live in JS RAM only.</span>
+          </div>
+          <svg class="arch-arrow" viewBox="0 0 36 24" aria-hidden="true">
+            <line x1="2" y1="12" x2="28" y2="12"/>
+            <path d="M24 6l6 6-6 6"/>
+          </svg>
+          <div class="arch-node accent">
+            <div class="arch-step">02 · STEALTH</div>
+            <strong>Web Crypto AES-256</strong>
+            <span>PBKDF2 200k + AES-GCM 256-bit locks bytes before upload (up to 100 MB).</span>
+          </div>
+          <svg class="arch-arrow" viewBox="0 0 36 24" aria-hidden="true">
+            <line x1="2" y1="12" x2="28" y2="12"/>
+            <path d="M24 6l6 6-6 6"/>
+          </svg>
+          <div class="arch-node">
+            <div class="arch-step">03 · TRANSFER</div>
+            <strong>S3v4 Presigned PUT</strong>
+            <span>5-minute signed URL streams up to 500 MB directly — bypasses Vercel limits.</span>
+          </div>
+          <svg class="arch-arrow" viewBox="0 0 36 24" aria-hidden="true">
+            <line x1="2" y1="12" x2="28" y2="12"/>
+            <path d="M24 6l6 6-6 6"/>
+          </svg>
+          <div class="arch-node accent">
+            <div class="arch-step">04 · STORAGE</div>
+            <strong>Private Backblaze B2</strong>
+            <span>UUID-prefixed keys, 10 parallel copy workers, 10 GB free-tier ready.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-grid reveal">
+        <div class="sec-tile">
+          <code>JWT HS256 · 15m</code>
+          <h4>Memory-Only Sessions</h4>
+          <p>Zero cookies and zero <code>localStorage</code> auth tokens. Active users refresh silently; refreshing or closing the tab wipes the session cleanly.</p>
+        </div>
+        <div class="sec-tile">
+          <code>Argon2id + Resend OTP</code>
+          <h4>5-Attempt Lockout Shield</h4>
+          <p>Constant-time credentials with Argon2id hashing. After 5 failed logins, the vault returns <code>423 Locked</code> until unlocked via 6-digit HMAC OTP emailed to <code>OWNER_EMAIL</code>.</p>
+        </div>
+        <div class="sec-tile">
+          <code>Strict CSP + DENY</code>
+          <h4>Hardened HTTP Surface</h4>
+          <p>Strict Content-Security-Policy, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, <code>no-referrer</code>, per-endpoint rate limiting, and 22+ blocked executable extensions.</p>
+        </div>
+        <div class="sec-tile">
+          <code>No Server Knowledge</code>
+          <h4>Zero Passphrase Storage</h4>
+          <p>Your Stealth AES-256 passphrase is never transmitted or stored. Even if storage credentials leaked, <code>.gvenc</code> blobs remain opaque ciphertext.</p>
+        </div>
+      </div>
+
+      <div class="compare-wrap reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Security &amp; Engineering Capability</th>
+              <th class="col-gv">GhostVault (Self-Hosted)</th>
+              <th>Consumer Cloud Drives</th>
+              <th>Basic Serverless Uploaders</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Browser-Native AES-256-GCM (Zero Server Knowledge)</td>
+              <td class="col-gv"><span class="cmp-yes">✓ Built-in (GVENC1)</span></td>
+              <td><span class="cmp-no">✕ Server holds keys</span></td>
+              <td><span class="cmp-no">✕ Plaintext storage</span></td>
+            </tr>
+            <tr>
+              <td>Stateless RAM-Only Session (0 Cookies / localStorage)</td>
+              <td class="col-gv"><span class="cmp-yes">✓ Pure Memory JWT</span></td>
+              <td><span class="cmp-no">✕ Persistent tracking cookies</span></td>
+              <td><span class="cmp-no">✕ Often localStorage</span></td>
+            </tr>
+            <tr>
+              <td>Direct 500 MB Transfer on Serverless</td>
+              <td class="col-gv"><span class="cmp-yes">✓ S3v4 Presigned Stream</span></td>
+              <td><span class="cmp-yes">✓ Proprietary</span></td>
+              <td><span class="cmp-no">✕ 4.5 MB body cap</span></td>
+            </tr>
+            <tr>
+              <td>Bot-Safe Burn-After-Read + Public Embeds</td>
+              <td class="col-gv"><span class="cmp-yes">✓ /s/, /p/, /e/ routes</span></td>
+              <td><span class="cmp-no">✕ No native burn links</span></td>
+              <td><span class="cmp-no">✕ Raw bucket URLs</span></td>
+            </tr>
+            <tr>
+              <td>Monthly Hosting Cost (10 GB Tier)</td>
+              <td class="col-gv"><span class="cmp-yes">$0 / mo (Vercel + B2 Free)</span></td>
+              <td><span class="cmp-no">Paid subscription + telemetry</span></td>
+              <td><span class="cmp-yes">$0–$20 / mo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agent-setup">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">AI Agent One-Shot Setup</span>
+        <h2>Hand this prompt to any AI coding agent.</h2>
+        <p>Works with Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, Cline, and GitHub Copilot Agent. The agent inspects your machine, clones GhostVault, generates cryptographic Argon2id and JWT secrets, configures Backblaze B2 &amp; Resend, verifies <code>/api/health</code>, and deploys to Vercel.</p>
+      </div>
+
+      <div class="agent-hub reveal">
+        <div class="agent-hub-head">
+          <div class="segmented" id="agent-tabs" role="tablist" aria-label="AI agent setup mode">
+            <button type="button" class="seg-btn active" data-agent-tab="terminal" role="tab" aria-selected="true">Terminal Agents</button>
+            <button type="button" class="seg-btn" data-agent-tab="ide" role="tab" aria-selected="false">IDE Agents</button>
+            <button type="button" class="seg-btn" data-agent-tab="blueprint" role="tab" aria-selected="false">Universal Blueprint</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);">Claude Code · Codex · Gemini CLI · Cursor · Windsurf</span>
+        </div>
+
+        <div class="agent-hub-body">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span id="agent-code-title">one-shot command · paste into Claude Code / Codex / Gemini CLI</span>
+              <div class="code-card-actions">
+                <button type="button" class="copy-btn" id="download-blueprint-btn" title="Download AGENT_SETUP.md">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                  <span>.md</span>
+                </button>
+                <button type="button" class="copy-btn" data-copy-target="agent-code-output">
+                  <span>copy</span>
+                </button>
+              </div>
+            </div>
+            <pre class="code-pre" id="agent-code-output"></pre>
+          </div>
+
+          <div class="agent-guardrails">
+            <div class="guard-item">
+              <span class="guard-num">1</span>
+              <div>
+                <strong>Environment &amp; Repo Bootstrap</strong>
+                <span>Verifies Git &amp; Python 3.11+, clones <code>thekaifansari01/ghostvault</code>, builds <code>.venv</code>, and installs exact requirements.</span>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="guard-num">2</span>
+              <div>
+                <strong>Cryptographic Secret Generation</strong>
+                <span>Generates real <code>Argon2id</code> password hash and 64-byte URL-safe <code>JWT_SECRET</code> locally — never injects dummy defaults.</span>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="guard-num">3</span>
+              <div>
+                <strong>Interactive Credential Collection</strong>
+                <span>Prompts only for your private Backblaze B2 keys, bucket, <code>OWNER_EMAIL</code>, and <code>RESEND_API_KEY</code>, plus checks B2 CORS rules.</span>
+              </div>
+            </div>
+            <div class="guard-item">
+              <span class="guard-num">4</span>
+              <div>
+                <strong>Health Check &amp; Vercel Deploy</strong>
+                <span>Boots Uvicorn, verifies <code>GET /api/health</code> returns <code>200 OK</code>, and deploys to Vercel only after your confirmation.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Manual Setup &amp; Deployment</span>
+        <h2>Self-host in under 5 minutes.</h2>
+        <p>Prefer full manual control? Follow the exact local or Vercel deployment workflow below, including the required Backblaze B2 CORS policy for direct browser uploads.</p>
+      </div>
+
+      <div class="setup-controls reveal">
+        <div class="segmented" id="setup-mode-tabs" role="tablist" aria-label="Deployment mode">
+          <button type="button" class="seg-btn active" data-setup-mode="local" role="tab" aria-selected="true">Local Setup</button>
+          <button type="button" class="seg-btn" data-setup-mode="vercel" role="tab" aria-selected="false">Deploy on Vercel</button>
+        </div>
+        <div class="segmented segmented-soft" id="os-tabs" role="tablist" aria-label="Operating system">
+          <button type="button" class="seg-btn active" data-os="win" role="tab" aria-selected="true">Windows (PowerShell)</button>
+          <button type="button" class="seg-btn" data-os="unix" role="tab" aria-selected="false">macOS / Linux</button>
+        </div>
+      </div>
+
+      <div id="setup-local-panel" class="timeline reveal">
+        <div class="step-card">
+          <div class="step-idx">01</div>
+          <div class="step-content">
+            <h3>Clone repository &amp; install Python dependencies</h3>
+            <p>Requires Python 3.11+ and Git. Creates an isolated virtual environment and installs FastAPI, Boto3, Argon2, and PyJWT.</p>
+            <div class="code-card">
+              <div class="code-card-head">
+                <span id="os-shell-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-clone"><span>copy</span></button>
+              </div>
+              <pre class="code-pre" id="cmd-clone"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-idx">02</div>
+          <div class="step-content">
+            <h3>Generate Argon2id password hash &amp; 64-byte JWT secret</h3>
+            <p>Never store plaintext passwords. Run this one-liner to generate <code>APP_PASSWORD_HASH</code> and <code>JWT_SECRET</code>.</p>
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>python</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-secrets"><span>copy</span></button>
+              </div>
+              <pre class="code-pre" id="cmd-secrets">python -c "import getpass, secrets; from argon2 import PasswordHasher; pw = getpass.getpass('Vault Password: '); print('APP_PASSWORD_HASH=' + PasswordHasher().hash(pw)); print('JWT_SECRET=' + secrets.token_urlsafe(64))"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-idx">03</div>
+          <div class="step-content">
+            <h3>Configure Backblaze B2 Private Bucket &amp; CORS</h3>
+            <p>Create a <strong>Private</strong> bucket on Backblaze B2, generate an Application Key scoped to that bucket, and attach this S3 CORS rule so your browser can stream 500 MB presigned uploads directly.</p>
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>b2-cors-rules.json</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-cors"><span>copy</span></button>
+              </div>
+              <pre class="code-pre" id="cmd-cors">[
+  {
+    "corsRuleName": "ghostvault-direct-transfers",
+    "allowedOrigins": ["https://vault.kaifansari.me", "http://localhost:8000"],
+    "allowedOperations": ["s3_put", "s3_get", "s3_head"],
+    "allowedHeaders": ["*"],
+    "exposeHeaders": ["ETag", "Content-Length", "Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-idx">04</div>
+          <div class="step-content">
+            <h3>Create <code>.env</code> and launch the server</h3>
+            <p>Add all 9 required variables to <code>.env</code> in the project root, then start FastAPI with Uvicorn.</p>
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>run local server</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-run"><span>copy</span></button>
+              </div>
+              <pre class="code-pre" id="cmd-run">uvicorn api.index:app --reload --port 8000</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="setup-vercel-panel" class="timeline hidden">
+        <div class="step-card">
+          <div class="step-idx">01</div>
+          <div class="step-content">
+            <h3>Import repository into Vercel</h3>
+            <p>Fork or import <code>github.com/thekaifansari01/ghostvault</code> on <strong>vercel.com/new</strong>. Select Framework Preset: <strong>Other</strong> — <code>vercel.json</code> automatically maps <code>/api/</code>, <code>/s/</code>, <code>/p/</code>, <code>/e/</code>, <code>/manifest.json</code>, and <code>/sw.js</code> to FastAPI while serving static assets from <code>public/</code>.</p>
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>vercel cli (optional)</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-vercel"><span>copy</span></button>
+              </div>
+              <pre class="code-pre" id="cmd-vercel">npm i -g vercel
+vercel link
+vercel --prod</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-idx">02</div>
+          <div class="step-content">
+            <h3>Add Production Environment Variables</h3>
+            <p>In <strong>Project Settings → Environment Variables</strong>, add all 9 required keys from the table below (and optional <code>MAIL_FROM</code> / <code>ALLOWED_ORIGINS</code>). Apply to Production, Preview, and Development.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-idx">03</div>
+          <div class="step-content">
+            <h3>Update Backblaze B2 CORS &amp; Verify Health</h3>
+            <p>Add your custom Vercel domain (e.g. <code>https://vault.kaifansari.me</code>) to B2 <code>allowedOrigins</code>, redeploy, and verify <code>GET /api/health</code> returns <code>{"status":"ok","service":"GhostVault"}</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="env-table-wrap reveal">
+        <table class="env-table">
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Status</th>
+              <th>Purpose in api/index.py</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>APP_USERNAME</code></td><td><span class="env-req">Required</span></td><td>Single-user vault login username (constant-time verified)</td></tr>
+            <tr><td><code>APP_PASSWORD_HASH</code></td><td><span class="env-req">Required</span></td><td>Argon2id hash of your vault password (never plaintext)</td></tr>
+            <tr><td><code>JWT_SECRET</code></td><td><span class="env-req">Required</span></td><td>64-byte random secret used to sign HS256 JWTs &amp; HMAC unlock OTPs</td></tr>
+            <tr><td><code>B2_ENDPOINT</code></td><td><span class="env-req">Required</span></td><td>Backblaze B2 S3 endpoint (e.g. <code>https://s3.us-west-004.backblazeb2.com</code>)</td></tr>
+            <tr><td><code>B2_KEY_ID</code></td><td><span class="env-req">Required</span></td><td>Backblaze B2 Application Key ID</td></tr>
+            <tr><td><code>B2_APPLICATION_KEY</code></td><td><span class="env-req">Required</span></td><td>Backblaze B2 Application Key secret</td></tr>
+            <tr><td><code>B2_BUCKET_NAME</code></td><td><span class="env-req">Required</span></td><td>Private Backblaze B2 bucket storing files, trash, versions &amp; meta JSON</td></tr>
+            <tr><td><code>OWNER_EMAIL</code></td><td><span class="env-req">Required</span></td><td>Owner email authorized to receive 6-digit OTP unlocks after 5 failed logins</td></tr>
+            <tr><td><code>RESEND_API_KEY</code></td><td><span class="env-req">Required</span></td><td>Resend API token used to deliver lockout verification emails</td></tr>
+            <tr><td><code>MAIL_FROM</code></td><td><span class="env-opt">Optional</span></td><td>Custom sender address (defaults to <code>GhostVault &lt;onboarding@resend.dev&gt;</code>)</td></tr>
+            <tr><td><code>B2_REGION</code></td><td><span class="env-opt">Optional</span></td><td>Auto-extracted from <code>B2_ENDPOINT</code> (fallback <code>us-west-004</code>)</td></tr>
+            <tr><td><code>ALLOWED_ORIGINS</code></td><td><span class="env-opt">Optional</span></td><td>Comma-separated CORS origins (defaults to <code>*</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shortcuts">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-kicker">Power User Ergonomics</span>
+        <h2>Built for muscle memory.</h2>
+        <p>Click any shortcut card — or press the keys on your keyboard — to feel the tactile ergonomics built into GhostVault.</p>
+      </div>
+
+      <div class="kbd-grid reveal" id="kbd-grid">
+        <div class="kbd-card" data-key-hint="k">
+          <div class="keycaps"><span class="keycap">⌘</span><span class="keycap">K</span></div>
+          <strong>Command Palette</strong>
+          <span>Fuzzy-jump across files, folders, pinned items, and vault actions.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="/">
+          <div class="keycaps"><span class="keycap">/</span></div>
+          <strong>Instant Filter</strong>
+          <span>Search filenames, folder paths, notes, or filter by <code>#tag</code>.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="v">
+          <div class="keycaps"><span class="keycap">Ctrl</span><span class="keycap">V</span></div>
+          <strong>Direct Paste</strong>
+          <span>Paste clipboard files to upload or clipboard text into a new note.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="l">
+          <div class="keycaps"><span class="keycap">Ctrl</span><span class="keycap">Shift</span><span class="keycap">L</span></div>
+          <strong>Instant Panic Lock</strong>
+          <span>Wipes JWT, clears RAM passphrase, aborts transfers, and locks vault.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="arrowright">
+          <div class="keycaps"><span class="keycap">←</span><span class="keycap">→</span></div>
+          <strong>Navigate Preview</strong>
+          <span>Step smoothly between files inside the modal without closing it.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="f">
+          <div class="keycaps"><span class="keycap">Ctrl</span><span class="keycap">F</span></div>
+          <strong>Find in File</strong>
+          <span>Highlight and jump through up to 800 matches inside code &amp; Markdown.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="s">
+          <div class="keycaps"><span class="keycap">Ctrl</span><span class="keycap">S</span></div>
+          <strong>Save &amp; Snapshot</strong>
+          <span>Re-encrypts if locked, snapshots previous version, and saves to B2.</span>
+        </div>
+        <div class="kbd-card" data-key-hint="escape">
+          <div class="keycaps"><span class="keycap">Esc</span></div>
+          <strong>Layer Escape</strong>
+          <span>Cleanly dismisses active modals, find bars, or clears live search.</span>
+        </div>
+      </div>
+
+      <div class="stack-strip reveal">
+        <span class="stack-pill">FastAPI (Python 3.11+)</span>
+        <span class="stack-pill">Vanilla ES Modules</span>
+        <span class="stack-pill">Backblaze B2 (S3v4)</span>
+        <span class="stack-pill">Web Crypto AES-256-GCM</span>
+        <span class="stack-pill">Argon2id + PyJWT</span>
+        <span class="stack-pill">Resend OTP</span>
+        <span class="stack-pill">PWA Share Target</span>
+        <span class="stack-pill">Vercel Serverless</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-kicker">Technical FAQ</span>
+        <h2>Architecture &amp; security, answered clearly.</h2>
+        <p>Everything engineers ask before self-hosting GhostVault in production.</p>
+      </div>
+
+      <div class="faq-list reveal" id="faq-list">
+        <article class="faq-item open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>How does GhostVault client-side AES-256-GCM encryption work?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">When Stealth Lock is enabled, GhostVault derives a 256-bit AES-GCM key inside your browser using the Web Crypto API with PBKDF2-SHA256 at 200,000 iterations, a random 16-byte salt, and a 12-byte IV. The encrypted payload is prefixed with a 6-byte <code>GVENC1</code> header and uploaded directly to Backblaze B2 as a <code>.gvenc</code> blob. Your passphrase never leaves browser RAM.</p></div></div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Why are JWT tokens stored only in browser memory instead of cookies or localStorage?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">GhostVault is engineered for zero persistent client traces. Keeping the 15-minute HS256 JWT exclusively in JavaScript memory eliminates persistent auth cookies and <code>localStorage</code> tokens; refreshing the tab, closing the browser, or pressing <code>Ctrl+Shift+L</code> instantly wipes all session credentials.</p></div></div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>How does GhostVault handle 500 MB file uploads on Vercel serverless functions?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">FastAPI never proxies file bodies. Instead, the backend issues short-lived 5-minute Backblaze B2 S3v4 presigned PUT and GET URLs so your browser streams files up to 500 MB directly to and from your private B2 bucket.</p></div></div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What happens after 5 failed login attempts?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">After 5 failed login attempts, GhostVault locks authentication in bucket state and returns HTTP <code>423 Locked</code>. Only the configured <code>OWNER_EMAIL</code> can request a 6-digit HMAC-SHA256 verification code sent via Resend to reset the attempt limit without resetting your password.</p></div></div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>What is the difference between Ghost Links and Public Embeds?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Ghost Links (<code>/s/</code>) are temporary, revocable download links with 10m to 7d expiry, optional Argon2id link passwords, and bot-safe burn-after-1-download protection. Public Embeds (<code>/p/</code> direct URLs and <code>/e/</code> viewer pages) are permanent, revocable links with CORS headers for embedding unencrypted images, videos, PDFs, Office files, or code on websites.</p></div></div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Can AI coding agents set up and deploy GhostVault automatically?</span>
+            <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. Copy the one-shot prompt from the AI Agent Setup Hub into Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, or Cline. The agent clones the repository, creates a virtual environment, generates real Argon2id and JWT secrets locally, collects your private B2 and Resend credentials, verifies <code>/api/health</code>, and guides production Vercel deployment.</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="mascot-box cta-mascot" id="cta-mascot" aria-hidden="true">
+          <svg class="mascot-svg" viewBox="0 0 64 68" fill="none">
+            <defs>
+              <linearGradient id="ctaMascotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--violet)"/>
+                <stop offset="50%" stop-color="var(--pink)"/>
+                <stop offset="100%" stop-color="var(--cyan)"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 32C8 14 19 5 32 5s24 9 24 27v25q-6 7-12 0t-12 0-12 0-12 0Z" fill="rgba(22,22,38,0.94)" stroke="url(#ctaMascotGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <div class="mascot-face">
+            <div class="mascot-eyes">
+              <span class="mascot-eye"><span class="mascot-pupil"></span></span>
+              <span class="mascot-eye"><span class="mascot-pupil"></span></span>
+            </div>
+            <span class="mascot-mouth"></span>
+          </div>
+        </div>
+        <h2>Take back your private cloud.</h2>
+        <p>Own the code, own the encryption keys, own the bucket. Deploy your personal GhostVault instance in minutes — or inspect the live production build.</p>
+        <div class="hero-ctas" style="margin-bottom:0;">
+          <a href="https://vault.kaifansari.me" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Launch Live Vault</span>
+            <svg class="ico-arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="https://github.com/thekaifansari01/ghostvault" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Star on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-creator">
+      Engineered by <a href="https://kaifansari.me" target="_blank" rel="noopener noreferrer">Kaif Ansari</a> · Open Source (MIT)
+    </div>
+    <div class="footer-links">
+      <a href="https://vault.kaifansari.me" target="_blank" rel="noopener noreferrer">vault.kaifansari.me</a>
+      <a href="https://github.com/thekaifansari01/ghostvault" target="_blank" rel="noopener noreferrer">github/thekaifansari01/ghostvault</a>
+      <a href="https://kaifansari.me" target="_blank" rel="noopener noreferrer">kaifansari.me</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cp-modal hidden" id="cp-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cp-backdrop" id="cp-backdrop"></div>
+  <div class="cp-box">
+    <div class="cp-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="cp-input" placeholder="jump to section, toggle stealth, or copy agent setup..." autocomplete="off" spellcheck="false">
+      <span class="cp-esc">ESC</span>
+    </div>
+    <div class="cp-list" id="cp-list"></div>
+  </div>
+</div>
+
+<div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path class="chk-path" d="M20 6 9 17l-5-5"/></svg>';
+  const SVG_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path class="svg-shackle" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="10" rx="2.5"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg>';
+  const SVG_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>';
+  const SVG_ZIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>';
+
+  const AGENT_PROMPTS = {
+    terminal: {
+      title: 'terminal agent 1-shot prompt · Claude Code / Codex CLI / Gemini CLI / Aider',
+      body: `Set up and verify GhostVault (https://github.com/thekaifansari01/ghostvault) on this machine:
+
+1. Check prerequisites: git, python (3.11+), pip, and optionally vercel CLI.
+2. Clone https://github.com/thekaifansari01/ghostvault.git into ./ghostvault and create a Python virtual environment (.venv), then install requirements.txt.
+3. Ask me interactively for:
+   - APP_USERNAME and my desired plaintext vault password (never echo or commit plaintext)
+   - B2_ENDPOINT, B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_NAME (private Backblaze B2 bucket)
+   - OWNER_EMAIL and RESEND_API_KEY (optional: MAIL_FROM, ALLOWED_ORIGINS)
+4. Using Python inside .venv, generate:
+   - APP_PASSWORD_HASH via argon2.PasswordHasher().hash(password)
+   - JWT_SECRET via secrets.token_urlsafe(64)
+5. Write a clean .env file with all 9 required variables:
+   APP_USERNAME, APP_PASSWORD_HASH, JWT_SECRET, B2_ENDPOINT, B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_NAME, OWNER_EMAIL, RESEND_API_KEY.
+   Verify .env is ignored by .gitignore.
+6. Remind me to apply Backblaze B2 S3 CORS rules allowing s3_put, s3_get, s3_head for my origin.
+7. Start uvicorn api.index:app --port 8000, verify GET http://127.0.0.1:8000/api/health returns {"status":"ok","service":"GhostVault"}, and ask if I want to deploy to Vercel (vercel --prod).`
+    },
+    ide: {
+      title: 'IDE agent workspace prompt · Cursor / Windsurf / Copilot Agent / Cline',
+      body: `You are setting up GhostVault from https://github.com/thekaifansari01/ghostvault.
+
+Execute these steps safely without hardcoding any credentials:
+- Step 1: Clone the repo if not already open, create .venv, and run pip install -r requirements.txt.
+- Step 2: Inspect api/index.py REQUIRED_ENV (APP_USERNAME, APP_PASSWORD_HASH, JWT_SECRET, B2_ENDPOINT, B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_NAME, OWNER_EMAIL, RESEND_API_KEY) and vercel.json routing.
+- Step 3: Prompt me for my username, vault password, Backblaze B2 S3 credentials, OWNER_EMAIL, and RESEND_API_KEY.
+- Step 4: Hash the password with Argon2id (argon2.PasswordHasher) and generate a 64-byte secrets.token_urlsafe(64) JWT_SECRET locally, then write .env.
+- Step 5: Provide the exact Backblaze B2 CORS JSON rule for direct 500 MB browser presigned PUT uploads.
+- Step 6: Run uvicorn api.index:app --reload --port 8000 and verify /api/health returns 200 OK. Ask before running any production Vercel deploy.`
+    },
+    blueprint: {
+      title: 'machine-readable blueprint · AGENT_SETUP.md (universal)',
+      body: `# GhostVault Automated Agent Setup Blueprint
+
+Repository: https://github.com/thekaifansari01/ghostvault
+Live Reference: https://vault.kaifansari.me
+Author: Kaif Ansari (https://kaifansari.me)
+Runtime: Python 3.11+ / FastAPI / Backblaze B2 (S3v4) / Vercel
+
+## Required Environment Variables (api/index.py)
+- APP_USERNAME: Single-user login username
+- APP_PASSWORD_HASH: Argon2id hash generated via argon2.PasswordHasher().hash()
+- JWT_SECRET: 64-byte random string generated via secrets.token_urlsafe(64)
+- B2_ENDPOINT: Backblaze B2 S3 endpoint (https://s3.<region>.backblazeb2.com)
+- B2_KEY_ID: Backblaze B2 Application Key ID
+- B2_APPLICATION_KEY: Backblaze B2 Application Key
+- B2_BUCKET_NAME: Private Backblaze B2 bucket name
+- OWNER_EMAIL: Email for 6-digit OTP lockout recovery (after 5 failed logins)
+- RESEND_API_KEY: Resend API key for sending OTP emails
+
+## Optional Environment Variables
+- MAIL_FROM: Sender header (default: GhostVault <onboarding@resend.dev>)
+- B2_REGION: Auto-derived from B2_ENDPOINT (fallback: us-west-004)
+- ALLOWED_ORIGINS: Comma-separated CORS origins (default: *)
+
+## Execution Checklist
+1. git clone https://github.com/thekaifansari01/ghostvault.git && cd ghostvault
+2. python -m venv .venv && install requirements.txt
+3. Generate APP_PASSWORD_HASH & JWT_SECRET locally (never use placeholder secrets)
+4. Collect user credentials and write .env (confirm .gitignore excludes .env)
+5. Configure B2 bucket CORS: allowedOperations = ["s3_put", "s3_get", "s3_head"], allowedHeaders = ["*"]
+6. Verify locally: uvicorn api.index:app --port 8000 -> GET /api/health == 200 OK
+7. Optional deploy: vercel --prod with all 9 required env vars configured in Vercel Project Settings`
+    }
+  };
+
+  const OS_CLONE_CMDS = {
+    win: `git clone https://github.com/thekaifansari01/ghostvault.git
+cd ghostvault
+python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+pip install -r requirements.txt`,
+    unix: `git clone https://github.com/thekaifansari01/ghostvault.git
+cd ghostvault
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt`
+  };
+
+  function showToast(msg) {
+    const root = $('toast-root');
+    if (!root) return;
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    root.appendChild(t);
+    setTimeout(() => {
+      t.classList.add('out');
+      setTimeout(() => t.remove(), 230);
+    }, 2200);
+  }
+
+  function syncSlidingPill(container, selector = '.seg-btn.active') {
+    if (!container) return;
+    const active = container.querySelector(selector);
+    let pill = container.querySelector(':scope > .sliding-pill');
+    if (!active || active.offsetWidth === 0) {
+      if (pill) pill.style.opacity = '0';
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement('span');
+      pill.className = 'sliding-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      container.prepend(pill);
+    }
+    pill.style.width = `${active.offsetWidth}px`;
+    pill.style.height = `${active.offsetHeight}px`;
+    pill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+    pill.style.opacity = '1';
+  }
+
+  function scrambleText(el, targetText, duration = 240) {
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = targetText;
+      return;
+    }
+    const glyphs = '01ABCDEFXZ#@*';
+    const start = performance.now();
+    const len = targetText.length;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const rev = Math.floor(p * len);
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        const ch = targetText[i];
+        out += (i < rev || ch === ' ' || ch === '·' || ch === ':')
+          ? ch
+          : glyphs[(i * 7 + Math.floor(now / 30)) % glyphs.length];
+      }
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = targetText;
+    };
+    requestAnimationFrame(step);
+  }
+
+  async function copyText(text, btn) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (btn) {
+        const prev = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = `${ICON_CHECK}<span>copied</span>`;
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = prev;
+        }, 1500);
+      }
+      showToast('copied to clipboard');
+    } catch (_) {
+      showToast('copy failed');
+    }
+  }
+
+  let currentTheme = 'default';
+  try {
+    currentTheme = localStorage.getItem('gv-lp-theme') === 'matcha' ? 'matcha' : 'default';
+  } catch (_) {}
+  document.body.setAttribute('data-theme', currentTheme);
+
+  function toggleTheme(e) {
+    const next = currentTheme === 'matcha' ? 'default' : 'matcha';
+    const apply = () => {
+      currentTheme = next;
+      document.body.setAttribute('data-theme', next);
+      try { localStorage.setItem('gv-lp-theme', next); } catch (_) {}
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduced) {
+      apply();
+      showToast(next === 'matcha' ? 'matcha theme active' : 'violet theme active');
+      return;
+    }
+    const rect = $('theme-toggle').getBoundingClientRect();
+    const x = (e && e.clientX) || (rect.left + rect.width / 2);
+    const y = (e && e.clientY) || (rect.top + rect.height / 2);
+    const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty('--ripple-x', `${x}px`);
+    root.style.setProperty('--ripple-y', `${y}px`);
+    root.style.setProperty('--ripple-r', `${maxR}px`);
+    root.classList.add('theme-ripple');
+    const tr = document.startViewTransition(apply);
+    tr.finished.finally(() => root.classList.remove('theme-ripple'));
+    showToast(next === 'matcha' ? 'matcha theme active' : 'violet theme active');
+  }
+
+  $('theme-toggle').addEventListener('click', toggleTheme);
+
+  const mobileBtn = $('mobile-menu-btn');
+  const mobileDrawer = $('mobile-drawer');
+  mobileBtn.addEventListener('click', () => {
+    const open = mobileDrawer.classList.toggle('open');
+    mobileBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileDrawer.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const navbar = $('navbar');
+  const scrollBar = $('scroll-progress');
+  let scrollRaf = null;
+  const paintScroll = () => {
+    scrollRaf = null;
+    navbar.classList.toggle('scrolled', window.scrollY > 18);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(paintScroll);
+  }, { passive: true });
+  paintScroll();
+
+  let stealthOn = false;
+  const demoStealthBtn = $('demo-stealth-btn');
+  const demoStealthLabel = $('demo-stealth-label');
+  const heroMascot = $('hero-mascot');
+
+  function updateDemoFileRow(row, locked) {
+    row.dataset.locked = String(locked);
+    const plain = row.dataset.plain;
+    const isFirst = row.dataset.demoFile === '0';
+    const ico = row.querySelector('.df-ico');
+    const title = row.querySelector('.df-title');
+    const action = row.querySelector('.df-action');
+    const nameWrap = row.querySelector('.df-name');
+    let aesPill = nameWrap.querySelector('.pill-aes');
+
+    row.classList.remove('frosted');
+    void row.offsetWidth;
+    row.classList.add('frosted');
+
+    if (locked) {
+      ico.className = 'df-ico';
+      ico.innerHTML = SVG_LOCK;
+      title.textContent = `${isFirst ? '★ ' : ''}${plain}.gvenc`;
+      action.textContent = 'unlock';
+      if (!aesPill) {
+        aesPill = document.createElement('span');
+        aesPill.className = 'pill-tag pill-aes';
+        aesPill.textContent = 'AES-256';
+        title.after(aesPill);
+      }
+    } else {
+      if (isFirst) {
+        ico.className = 'df-ico';
+        ico.innerHTML = SVG_LOCK;
+      } else if (plain.endsWith('.md')) {
+        ico.className = 'df-ico ico-doc';
+        ico.innerHTML = SVG_DOC;
+      } else {
+        ico.className = 'df-ico ico-zip';
+        ico.innerHTML = SVG_ZIP;
+      }
+      title.textContent = `${isFirst ? '★ ' : ''}${plain}`;
+      action.textContent = 'encrypt';
+      if (aesPill) aesPill.remove();
+    }
+  }
+
+  function toggleStealthDemo() {
+    stealthOn = !stealthOn;
+    demoStealthBtn.classList.toggle('active', stealthOn);
+    demoStealthBtn.setAttribute('aria-pressed', String(stealthOn));
+    document.body.classList.toggle('stealth-demo-on', stealthOn);
+    heroMascot.classList.toggle('stealth', stealthOn);
+    if (stealthOn) {
+      heroMascot.classList.remove('glint');
+      void heroMascot.offsetWidth;
+      heroMascot.classList.add('glint');
+    }
+    scrambleText(demoStealthLabel, stealthOn ? 'stealth: aes-256' : 'stealth: off', 220);
+    scrambleText($('demo-headline'), stealthOn ? 'stealth cloak engaged' : 'interactive vault preview', 260);
+    scrambleText($('demo-subline'), stealthOn ? 'AES-256-GCM · GVENC1 · zero server knowledge' : 'click stealth, filter rows, or press ⌘K', 260);
+    scrambleText($('demo-telemetry-cipher'), stealthOn ? 'cipher: ACTIVE · 100% browser ciphertext' : 'cipher: PBKDF2 200,000 · AES-256-GCM', 240);
+    document.querySelectorAll('#demo-file-list .demo-file-row').forEach((row) => {
+      updateDemoFileRow(row, stealthOn || row.dataset.demoFile === '0');
+    });
+  }
+
+  demoStealthBtn.addEventListener('click', toggleStealthDemo);
+
+  document.querySelectorAll('#demo-file-list .demo-file-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const next = row.dataset.locked !== 'true';
+      updateDemoFileRow(row, next);
+      showToast(next ? `${row.dataset.plain} locked with AES-256` : `${row.dataset.plain} decrypted in browser`);
+    });
+  });
+
+  $('demo-search-input').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#demo-file-list .demo-file-row').forEach((row) => {
+      const hay = `${row.dataset.plain} ${row.dataset.tags}`.toLowerCase();
+      row.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
+    });
+  });
+
+  const demoTabs = $('demo-tabs');
+  demoTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const target = btn.dataset.demoTab;
+    demoTabs.querySelectorAll('.seg-btn').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    syncSlidingPill(demoTabs);
+    ['stash', 'preview', 'share'].forEach((id) => {
+      $(`demo-panel-${id}`).classList.toggle('hidden', id !== target);
+    });
+    if (target === 'share') {
+      requestAnimationFrame(() => syncSlidingPill($('demo-ttl-tabs')));
+    }
+  });
+
+  let demoTtl = '1h';
+  const demoTtlTabs = $('demo-ttl-tabs');
+  const demoBurnCheck = $('demo-burn-check');
+  const updateShareBadge = () => {
+    const burn = demoBurnCheck.checked;
+    $('demo-share-badge').textContent = burn ? `${demoTtl} · burns after 1 dl` : `${demoTtl} · revocable`;
+  };
+  demoTtlTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    demoTtl = btn.dataset.ttl;
+    demoTtlTabs.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    syncSlidingPill(demoTtlTabs);
+    updateShareBadge();
+  });
+  demoBurnCheck.addEventListener('change', updateShareBadge);
+
+  const agentTabs = $('agent-tabs');
+  function renderAgentPrompt(mode) {
+    const entry = AGENT_PROMPTS[mode];
+    $('agent-code-title').textContent = entry.title;
+    $('agent-code-output').textContent = entry.body;
+  }
+  renderAgentPrompt('terminal');
+  agentTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    agentTabs.querySelectorAll('.seg-btn').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    syncSlidingPill(agentTabs);
+    renderAgentPrompt(btn.dataset.agentTab);
+  });
+
+  $('download-blueprint-btn').addEventListener('click', () => {
+    const blob = new Blob([AGENT_PROMPTS.blueprint.body], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'AGENT_SETUP.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    showToast('downloaded AGENT_SETUP.md');
+  });
+
+  const setupModeTabs = $('setup-mode-tabs');
+  const osTabs = $('os-tabs');
+  function renderOsCmd(os) {
+    $('os-shell-label').textContent = os === 'win' ? 'powershell' : 'bash / zsh';
+    $('cmd-clone').textContent = OS_CLONE_CMDS[os];
+  }
+  renderOsCmd('win');
+
+  setupModeTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    const isLocal = btn.dataset.setupMode === 'local';
+    setupModeTabs.querySelectorAll('.seg-btn').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    syncSlidingPill(setupModeTabs);
+    $('setup-local-panel').classList.toggle('hidden', !isLocal);
+    $('setup-vercel-panel').classList.toggle('hidden', isLocal);
+    osTabs.classList.toggle('hidden', !isLocal);
+    if (isLocal) requestAnimationFrame(() => syncSlidingPill(osTabs));
+  });
+
+  osTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    osTabs.querySelectorAll('.seg-btn').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    syncSlidingPill(osTabs);
+    renderOsCmd(btn.dataset.os);
+  });
+
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.innerHTML = `${ICON_COPY}<span>copy</span>`;
+    btn.addEventListener('click', () => {
+      const target = $(btn.dataset.copyTarget);
+      if (target) copyText(target.textContent, btn);
+    });
+  });
+
+  $('faq-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('.faq-q');
+    if (!btn) return;
+    const item = btn.closest('.faq-item');
+    const willOpen = !item.classList.contains('open');
+    $('faq-list').querySelectorAll('.faq-item').forEach((el) => {
+      el.classList.remove('open');
+      el.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  const cpModal = $('cp-modal');
+  const cpInput = $('cp-input');
+  const cpList = $('cp-list');
+  let cpIndex = 0;
+  let cpFiltered = [];
+  let cpCloseTimer = null;
+
+  const CP_ITEMS = [
+    { label: 'Toggle Stealth AES-256 Demo', hint: 'preview', run: () => { closeCp(); toggleStealthDemo(); document.querySelector('#demo-window').scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
+    { label: 'Copy AI Agent 1-Shot Setup Prompt', hint: 'clipboard', run: () => { closeCp(); copyText(AGENT_PROMPTS.terminal.body); } },
+    { label: 'Jump to AI Agent Setup Hub', hint: '#agent-setup', run: () => { closeCp(); $('agent-setup').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Jump to Zero-Trace Security', hint: '#security', run: () => { closeCp(); $('security').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Jump to Manual Setup & Env Table', hint: '#setup', run: () => { closeCp(); $('setup').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Jump to Technical FAQ', hint: '#faq', run: () => { closeCp(); $('faq').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Switch Theme (Violet / Matcha)', hint: 'theme', run: () => { closeCp(); toggleTheme(); } },
+    { label: 'Open Live Vault (vault.kaifansari.me)', hint: 'external ↗', run: () => { closeCp(); window.open('https://vault.kaifansari.me', '_blank', 'noopener'); } },
+    { label: 'Open GitHub Repository', hint: 'external ↗', run: () => { closeCp(); window.open('https://github.com/thekaifansari01/ghostvault', '_blank', 'noopener'); } },
+  ];
+
+  function renderCp(query) {
+    const q = (query || '').trim().toLowerCase();
+    cpFiltered = q ? CP_ITEMS.filter((it) => `${it.label} ${it.hint}`.toLowerCase().includes(q)) : CP_ITEMS.slice();
+    cpIndex = 0;
+    cpList.innerHTML = cpFiltered.length
+      ? cpFiltered.map((it, idx) => `<button type="button" class="cp-row${idx === 0 ? ' active' : ''}" data-cp-idx="${idx}"><span>${it.label}</span><span class="cp-row-hint">${it.hint}</span></button>`).join('')
+      : '<div style="padding:26px;text-align:center;color:var(--text-muted);font-size:13px;">no matching commands</div>';
+    cpList.querySelectorAll('.cp-row').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cpIndex = Number(el.dataset.cpIdx);
+        cpList.querySelectorAll('.cp-row').forEach((r, i) => r.classList.toggle('active', i === cpIndex));
+      });
+      el.addEventListener('click', () => cpFiltered[Number(el.dataset.cpIdx)]?.run());
+    });
+  }
+
+  function openCp() {
+    if (cpCloseTimer) {
+      clearTimeout(cpCloseTimer);
+      cpCloseTimer = null;
+    }
+    cpModal.classList.remove('closing', 'hidden');
+    cpInput.value = '';
+    renderCp('');
+    setTimeout(() => cpInput.focus(), 40);
+  }
+
+  function closeCp() {
+    if (cpModal.classList.contains('hidden') || cpModal.classList.contains('closing')) return;
+    cpModal.classList.add('closing');
+    cpCloseTimer = setTimeout(() => {
+      cpModal.classList.remove('closing');
+      cpModal.classList.add('hidden');
+      cpCloseTimer = null;
+    }, 180);
+  }
+
+  $('nav-cmd-btn').addEventListener('click', openCp);
+  $('bento-cmd-trigger').addEventListener('click', openCp);
+  $('cp-backdrop').addEventListener('click', closeCp);
+  cpInput.addEventListener('input', (e) => renderCp(e.target.value));
+  cpInput.addEventListener('keydown', (e) => {
+    if (!cpFiltered.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      cpIndex = (cpIndex + 1) % cpFiltered.length;
+      cpList.querySelectorAll('.cp-row').forEach((r, i) => r.classList.toggle('active', i === cpIndex));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      cpIndex = (cpIndex - 1 + cpFiltered.length) % cpFiltered.length;
+      cpList.querySelectorAll('.cp-row').forEach((r, i) => r.classList.toggle('active', i === cpIndex));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      cpFiltered[cpIndex]?.run();
+    }
+  });
+
+  document.querySelectorAll('#kbd-grid .kbd-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      card.classList.add('pressed');
+      setTimeout(() => card.classList.remove('pressed'), 200);
+      if (card.dataset.keyHint === 'k') openCp();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const mod = e.metaKey || e.ctrlKey;
+    if (mod && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cpModal.classList.contains('hidden')) openCp();
+      else closeCp();
+      return;
+    }
+    if (e.key === 'Escape' && !cpModal.classList.contains('hidden')) {
+      closeCp();
+      return;
+    }
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    const card = document.querySelector(`#kbd-grid .kbd-card[data-key-hint="${k}"]`);
+    if (card) {
+      card.classList.add('pressed');
+      setTimeout(() => card.classList.remove('pressed'), 220);
+    }
+  });
+
+  if (!window.matchMedia('(hover: none)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let spotEl = null;
+    let sx = 0;
+    let sy = 0;
+    let spotRaf = null;
+    const paintSpot = () => {
+      spotRaf = null;
+      if (!spotEl) return;
+      const r = spotEl.getBoundingClientRect();
+      spotEl.style.setProperty('--mx', `${(sx - r.left).toFixed(1)}px`);
+      spotEl.style.setProperty('--my', `${(sy - r.top).toFixed(1)}px`);
+    };
+
+    const mascots = [heroMascot, $('cta-mascot')].filter(Boolean);
+    let eyeRaf = null;
+    let ex = 0;
+    let ey = 0;
+    const paintEyes = () => {
+      eyeRaf = null;
+      for (const box of mascots) {
+        const rect = box.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > window.innerHeight + 60) continue;
+        const dx = ex - (rect.left + rect.width / 2);
+        const dy = ey - (rect.top + rect.height / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const f = Math.min(1, dist / 240);
+        const tr = `translate3d(${((dx / dist) * 2.4 * f).toFixed(2)}px, ${((dy / dist) * 1.9 * f).toFixed(2)}px, 0)`;
+        box.querySelectorAll('.mascot-pupil').forEach((p) => { p.style.transform = tr; });
+      }
+    };
+
+    let activeMag = null;
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest?.('.card');
+      if (card) {
+        spotEl = card;
+        sx = e.clientX;
+        sy = e.clientY;
+        if (!spotRaf) spotRaf = requestAnimationFrame(paintSpot);
+      }
+
+      ex = e.clientX;
+      ey = e.clientY;
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(paintEyes);
+
+      const mag = e.target.closest?.('.icon-btn');
+      if (activeMag && activeMag !== mag) {
+        activeMag.style.setProperty('--mag-x', '0px');
+        activeMag.style.setProperty('--mag-y', '0px');
+        activeMag = null;
+      }
+      if (mag) {
+        activeMag = mag;
+        const r = mag.getBoundingClientRect();
+        const dx = ((e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2)) * 3.5;
+        const dy = ((e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2)) * 3.5;
+        mag.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+        mag.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      if (activeMag) {
+        activeMag.style.setProperty('--mag-x', '0px');
+        activeMag.style.setProperty('--mag-y', '0px');
+        activeMag = null;
+      }
+      mascots.forEach((b) => b.querySelectorAll('.mascot-pupil').forEach((p) => { p.style.transform = 'translate3d(0,0,0)'; }));
+    });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.06 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  const syncAllPills = () => {
+    syncSlidingPill(demoTabs);
+    syncSlidingPill(agentTabs);
+    syncSlidingPill(setupModeTabs);
+    syncSlidingPill(osTabs);
+    if (!$('demo-panel-share').classList.contains('hidden')) {
+      syncSlidingPill(demoTtlTabs);
+    }
+  };
+
+  window.addEventListener('resize', syncAllPills, { passive: true });
+  requestAnimationFrame(syncAllPills);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncAllPills).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
